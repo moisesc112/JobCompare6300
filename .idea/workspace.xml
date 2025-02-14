@@ -40,10 +40,7 @@
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
-<<<<<<< HEAD
 }]]></component>
-=======
-}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/GroupProject/Design-Individual/ylee936" />
@@ -53,7 +50,6 @@
       <recent name="$PROJECT_DIR$/GroupProject/Design-Individual/ylee936" />
     </key>
   </component>
->>>>>>> 03a70a8 (upload team design + description, update design-discussion commonalities/differences, update individual report)
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -70,11 +66,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1738723621387</updated>
-<<<<<<< HEAD
       <workItem from="1738723622434" duration="8739000" />
-=======
-      <workItem from="1738723622434" duration="16721000" />
->>>>>>> 03a70a8 (upload team design + description, update design-discussion commonalities/differences, update individual report)
     </task>
     <servers />
   </component>
