@@ -19,7 +19,7 @@
 ## Cons
 
 # Team Design
-![team-design.png](team-design.png)
+![design-team.png](design-team.png)
 ## Commonalities
     All individual designs shared three basic classes: a Job class, a ComparisonSettings class, and an entry point class that contains the functions that a user would have access to on the Main Menu.
     The ComparisonSettings and Job class across all diagrams also contained the same attributes as specified in the requirements.
