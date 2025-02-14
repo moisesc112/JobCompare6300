@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2c1258dd-ad30-47b4-b7da-1a504f8bf3dd" name="Changes" comment="" />
+    <list default="true" id="2c1258dd-ad30-47b4-b7da-1a504f8bf3dd" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GroupProject/Design-Team/design-description.md" beforeDir="false" afterPath="$PROJECT_DIR$/GroupProject/Design-Team/design-description.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GroupProject/Weekly-Reports/design-discussion.md" beforeDir="false" afterPath="$PROJECT_DIR$/GroupProject/Design-Team/design-discussion.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GroupProject/Weekly-Reports/ylee936-d1.md" beforeDir="false" afterPath="$PROJECT_DIR$/GroupProject/Weekly-Reports/ylee936-d1.md" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -35,7 +40,20 @@
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
+<<<<<<< HEAD
 }]]></component>
+=======
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/GroupProject/Design-Individual/ylee936" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/GroupProject/Design-Team" />
+      <recent name="$PROJECT_DIR$/GroupProject/Design-Individual/ylee936" />
+    </key>
+  </component>
+>>>>>>> 03a70a8 (upload team design + description, update design-discussion commonalities/differences, update individual report)
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -52,7 +70,11 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1738723621387</updated>
+<<<<<<< HEAD
       <workItem from="1738723622434" duration="8739000" />
+=======
+      <workItem from="1738723622434" duration="16721000" />
+>>>>>>> 03a70a8 (upload team design + description, update design-discussion commonalities/differences, update individual report)
     </task>
     <servers />
   </component>
