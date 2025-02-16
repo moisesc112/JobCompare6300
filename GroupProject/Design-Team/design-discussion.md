@@ -10,7 +10,7 @@
 # Design 2
 ![design-2-mcastro60.png](design-2-mcastro60.png)
 ## Pros
-1. It gives a clear breakdown of all the different objects in the requirements.
+1. It gives a clear breakdown of all the different objects in the requirements and their implementations.
 2. The number of possible instances of each class is labeled.
 3. The boolean hasOffersEntered seems useful
 
@@ -18,6 +18,7 @@
 1. Should some of the variables in the Job class be public if classes like the JobScoreCalculator and CompareJobManager are technically using them?
 2. Not sure if JobScoreCalculator should be a separate class instead of a method within the Job Class?
 3. I feel like we also need to specify here that it is possible not to have a CurrentJob present
+4. Money Utility class might be unnecessary and can just be represented with an Integer or Float instead. 
 
 # Design 3
 ![design-3-ylee936.png](design-3-ylee936.png)
