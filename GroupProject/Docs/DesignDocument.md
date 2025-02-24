@@ -1,6 +1,6 @@
 # Design Document
 
-**Author**: Yeahwon Lee/Team134
+**Author**: Yeahwon Lee (ylee936)
 
 ## 1 Design Considerations
 
@@ -33,7 +33,7 @@
 
 ### 2.1 Component Diagram
 
-![component-diagram.png](../Design-Team/component-diagram.png)
+![component-diagram.png](component-diagram.png)
 
 - The system consists of three main components:
     - JobsAppMainMenu – Serves as the main entry point, handling user interactions and managing job data.
@@ -65,12 +65,12 @@ The app operates entirely on the user’s local machine, meaning all data is sto
 ### 3.2 Other Diagrams
 
 A sequence diagram could be useful to illustrate how job comparisons are performed:
-![sequence-diagram.png](../Design-Team/sequence-diagram.png)
+![sequence-diagram.png](sequence-diagram.png)
 
 Since the system does not involve complex state transitions, a state diagram is not necessary. The app remains in one of four states: entering a current job, entering job offers, adjusting settings, or comparing jobs.
 
 ## 4 User Interface Design
 
-![ui-mockup.png](../Design-Team/ui-mockup.png)
+![ui-mockup.png](ui-mockup.png)
 
 For a full resolution, visit: https://www.figma.com/design/fsqvpkl40EVkAg7GgeSNv3/Job-Compare-App-UI-Mockup?node-id=0-1&t=OAbtz698gcSw58bE-1
