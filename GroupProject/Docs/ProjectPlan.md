@@ -4,7 +4,7 @@
 
 ## 1 Introduction
 
-This product is a single-user job offer comparision Andriod application. This product is designed to compare the benefits, locations, and non-salary aspects of different job offers.
+This product is a single-user job offer comparision Android application. This product is designed to compare the benefits, locations, and non-salary aspects of different job offers.
 
 ## 2 Process Description
 
