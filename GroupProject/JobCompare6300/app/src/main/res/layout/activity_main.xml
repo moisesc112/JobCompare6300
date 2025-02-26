@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:apps="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="436dp"
+        android:layout_height="734dp"
+        android:orientation="vertical"
+        tools:layout_editor_absoluteX="0dp"
+        tools:layout_editor_absoluteY="1dp">
+
+        <EditText
+            android:id="@+id/editTextText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ems="10"
+            android:inputType="text"
+            android:text="Job Compare App"
+            android:textAlignment="center" />
+
+        <Button
+            android:id="@+id/currentjobdetail_btn"
+            android:layout_width="333dp"
+            android:layout_height="82dp"
+            android:text="Enter or Edit Current Job Details"
+            android:textAlignment="center" />
+
+        <Button
+            android:id="@+id/joboffers_btn"
+            android:layout_width="334dp"
+            android:layout_height="77dp"
+            android:text="Enter Job Offers"
+            android:textAlignment="center" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="81dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/adjustsettings_btn"
+                android:layout_width="334dp"
+                android:layout_height="74dp"
+                android:text="Adjust Comparison Settings"
+                android:textAlignment="center" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="69dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/comparejoboffer_btn"
+                android:layout_width="334dp"
+                android:layout_height="74dp"
+                android:enabled="true"
+                android:text="Compare Job Offer"
+                android:textAlignment="center" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
