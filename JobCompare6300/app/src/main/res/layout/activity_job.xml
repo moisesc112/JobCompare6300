@@ -47,13 +47,13 @@
         android:id="@+id/editText11"
         android:layout_width="410dp"
         android:layout_height="46dp"
-        android:hint="0-1,000 + 2% Salary"
+        android:hint="0-30,00 over 5 years"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.081"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.645" />
+        app:layout_constraintVertical_bias="0.702" />
 
     <TextView
         android:id="@+id/textView11"
@@ -88,10 +88,10 @@
         android:hint="0-1,000 + 2% Salary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.121"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.523" />
+        app:layout_constraintVertical_bias="0.575" />
 
     <TextView
         android:id="@+id/textView8"
@@ -227,54 +227,54 @@
         android:layout_height="214dp"
         android:layout_gravity="bottom"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.39"
+        app:layout_constraintHorizontal_bias="0.289"
         app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="1163dp" />
-
-    <Button
-        android:id="@+id/button13"
-        android:layout_width="114dp"
-        android:layout_height="54dp"
-        android:layout_marginBottom="400dp"
-        android:text="Main Menu"
-        app:layout_constraintBottom_toBottomOf="parent"
-        tools:layout_editor_absoluteX="288dp" />
-
-    <Button
-        android:id="@+id/button5"
-        android:layout_width="114dp"
-        android:layout_height="54dp"
-        android:layout_marginBottom="400dp"
-        android:text="Cancel"
-        app:layout_constraintBottom_toBottomOf="parent"
-        tools:layout_editor_absoluteX="25dp" />
-
-    <Button
-        android:id="@+id/button10"
-        android:layout_width="114dp"
-        android:layout_height="54dp"
-        android:layout_marginBottom="400dp"
-        android:text="Main Menu"
-        app:layout_constraintBottom_toBottomOf="parent"
-        tools:layout_editor_absoluteX="154dp" />
-
-    <Button
-        android:id="@+id/button"
-        android:layout_width="148dp"
-        android:layout_height="46dp"
-        android:layout_marginBottom="532dp"
-        android:text="Cancel"
-        app:layout_constraintBottom_toBottomOf="parent"
-        tools:layout_editor_absoluteX="25dp" />
+        tools:layout_editor_absoluteY="1181dp" />
 
     <Button
         android:id="@+id/button3"
         android:layout_width="148dp"
         android:layout_height="46dp"
-        android:layout_marginBottom="532dp"
+        android:layout_marginBottom="372dp"
         android:text="Save"
         app:layout_constraintBottom_toBottomOf="parent"
-        tools:layout_editor_absoluteX="259dp" />
+        tools:layout_editor_absoluteX="268dp" />
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="148dp"
+        android:layout_height="46dp"
+        android:layout_marginBottom="372dp"
+        android:text="Cancel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:layout_editor_absoluteX="34dp" />
+
+    <Button
+        android:id="@+id/button5"
+        android:layout_width="114dp"
+        android:layout_height="54dp"
+        android:layout_marginBottom="240dp"
+        android:text="Cancel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:layout_editor_absoluteX="34dp" />
+
+    <Button
+        android:id="@+id/button10"
+        android:layout_width="114dp"
+        android:layout_height="54dp"
+        android:layout_marginBottom="240dp"
+        android:text="Main Menu"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:layout_editor_absoluteX="163dp" />
+
+    <Button
+        android:id="@+id/button13"
+        android:layout_width="114dp"
+        android:layout_height="54dp"
+        android:layout_marginBottom="240dp"
+        android:text="Compare"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:layout_editor_absoluteX="297dp" />
 
     <com.google.android.material.textfield.TextInputEditText
         android:layout_width="match_parent"
