@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -85,6 +86,8 @@ public class JobOfferDetails extends AppCompatActivity {
                 job.setId(UUID.randomUUID().toString()); // this is the primary key used to identify a job in SQLite3
 
                 jobDatabaseHelper.addJob(job);
+
+                Toast.makeText(JobOfferDetails.this, "Job Saved", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -137,38 +140,32 @@ public class JobOfferDetails extends AppCompatActivity {
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputSalary.getText()).toString()) ||
-                (!decimalsOnly(Objects.requireNonNull(textInputSalary.getText()).toString()) ||
-                        !numbersOnly(Objects.requireNonNull(textInputSalary.getText()).toString()))) {
+                !numbersOnly(Objects.requireNonNull(textInputSalary.getText()).toString())) {
             textInputSalary.setError("Salary is missing or has wrong text");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputBonus.getText()).toString()) ||
-                (!decimalsOnly(Objects.requireNonNull(textInputBonus.getText()).toString()) ||
-                        !numbersOnly(Objects.requireNonNull(textInputBonus.getText()).toString()))) {
+                !numbersOnly(Objects.requireNonNull(textInputBonus.getText()).toString())) {
             textInputBonus.setError("Bonus is missing or has wrong text");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputTuition.getText()).toString()) ||
-                (!decimalsOnly(Objects.requireNonNull(textInputTuition.getText()).toString()) ||
-                        !numbersOnly(Objects.requireNonNull(textInputTuition.getText()).toString()))) {
+                !numbersOnly(Objects.requireNonNull(textInputTuition.getText()).toString())) {
             textInputTuition.setError("Tuition is missing or has wrong text");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputHealthInsurance.getText()).toString()) ||
-                (!decimalsOnly(Objects.requireNonNull(textInputHealthInsurance.getText()).toString()) ||
-                        !numbersOnly(Objects.requireNonNull(textInputHealthInsurance.getText()).toString()))) {
+                !numbersOnly(Objects.requireNonNull(textInputHealthInsurance.getText()).toString())) {
             textInputHealthInsurance.setError("Health Insurance is missing or has wrong text");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputEmpDiscount.getText()).toString()) ||
-                (!decimalsOnly(Objects.requireNonNull(textInputEmpDiscount.getText()).toString()) ||
-                        !numbersOnly(Objects.requireNonNull(textInputEmpDiscount.getText()).toString()))) {
+                !numbersOnly(Objects.requireNonNull(textInputEmpDiscount.getText()).toString())) {
             textInputEmpDiscount.setError("Employee Discount is missing or has wrong text");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputAdoption.getText()).toString()) ||
-                (!decimalsOnly(Objects.requireNonNull(textInputAdoption.getText()).toString()) ||
-                        !numbersOnly(Objects.requireNonNull(textInputAdoption.getText()).toString()))) {
+                !numbersOnly(Objects.requireNonNull(textInputAdoption.getText()).toString())) {
             textInputAdoption.setError("Adoption is missing or has wrong text");
             isValid = false;
         }
