@@ -83,11 +83,14 @@ public class JobOfferDetails extends AppCompatActivity {
                 job.setHealthInsurance(Float.parseFloat(Objects.requireNonNull(textInputHealthInsurance.getText()).toString()));
                 job.setEmployeeDiscount(Float.parseFloat(Objects.requireNonNull(textInputEmpDiscount.getText()).toString()));
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(textInputAdoption.getText()).toString()));
-                job.setId(UUID.randomUUID().toString()); // this is the primary key used to identify a job in SQLite3
 
-                jobDatabaseHelper.addJob(job);
+                long jobId = jobDatabaseHelper.addJob(job);
 
-                Toast.makeText(JobOfferDetails.this, "Job Saved", Toast.LENGTH_SHORT).show();
+                if (jobId != -1) {
+                    Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
