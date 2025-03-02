@@ -92,13 +92,13 @@ public class JobOfferDetails extends AppCompatActivity {
         });
 
         mainMenuButton.setOnClickListener(v -> {
-            Intent intent = new Intent(JobOfferDetails.this, MainActivity.class);
+            Intent intent = new Intent(JobOfferDetails.this, JobsAppMainMenu.class);
             startActivity(intent);
 
         });
         Button cancelButton = findViewById(R.id.cancelbutton);
         cancelButton.setOnClickListener(v -> {
-            Intent intent = new Intent(JobOfferDetails.this, MainActivity.class);
+            Intent intent = new Intent(JobOfferDetails.this, JobsAppMainMenu.class);
             startActivity(intent);
         });
 

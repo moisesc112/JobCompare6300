@@ -26,7 +26,12 @@ public class CurrentJobDetails extends AppCompatActivity {
         btnNavToMain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(CurrentJobDetails.this, MainActivity.class);
+
+                // 1. validate the text inputs
+                // 2. update the current job object
+
+
+                Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
                 startActivity(intent);
 
             }
@@ -35,7 +40,7 @@ public class CurrentJobDetails extends AppCompatActivity {
         btnNavToCancelMain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(CurrentJobDetails.this, MainActivity.class);
+                Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
                 startActivity(intent);
 
             }

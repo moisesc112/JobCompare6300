@@ -29,7 +29,7 @@ public class AdjustCompareSettings extends AppCompatActivity {
         btnNavToMain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AdjustCompareSettings.this, MainActivity.class);
+                Intent intent = new Intent(AdjustCompareSettings.this, JobsAppMainMenu.class);
                 startActivity(intent);
 
             }
@@ -38,7 +38,7 @@ public class AdjustCompareSettings extends AppCompatActivity {
         btnNavToCancelMain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AdjustCompareSettings.this, MainActivity.class);
+                Intent intent = new Intent(AdjustCompareSettings.this, JobsAppMainMenu.class);
                 startActivity(intent);
 
             }
