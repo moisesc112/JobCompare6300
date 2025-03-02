@@ -107,7 +107,6 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     public long addJob(Job job) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
-        values.put(COLUMN_JOB_ID, job.getId());
         values.put(COLUMN_JOB_TITLE, job.getJobTitle());
         values.put(COLUMN_COMPANY, job.getCompany());
         values.put(COLUMN_CITY, job.getCity());
