@@ -1,8 +1,8 @@
 package edu.gatech.seclass.jobcompare6300;
 
-public class Jobs {
+public class Job {
 
-    public Jobs() {
+    public Job() {
 
     }
     private String title;
