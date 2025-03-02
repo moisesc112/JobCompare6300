@@ -25,4 +25,23 @@ public class CompareTable extends AppCompatActivity {
         });
 
     }
+
+    private float[] jobRanking(Job job1, Job job2, JobScoreWeights weights) {
+
+        float jobScore1 = ((weights.getSalaryWeight() / 9) * job1.getSalary() +
+                (weights.getBonusWeight() / 9) * job1.getBonus() +
+                (weights.getTuitionWeight() / 9) * job1.getTuitionReimbursement() +
+                (weights.getHealthInsuranceWeight() / 9) * job1.getHealthInsurance() +
+                (weights.getEmployeeDiscountWeight() / 9) * job1.getEmployeeDiscount() +
+                (weights.getAdoptionWeight() / 9) * (job1.getAdoptionAssistance() / 5));
+
+        float jobScore2 = ((weights.getSalaryWeight() / 9) * job2.getSalary() +
+                (weights.getBonusWeight() / 9) * job2.getBonus() +
+                (weights.getTuitionWeight() / 9) * job2.getTuitionReimbursement() +
+                (weights.getHealthInsuranceWeight() / 9) * job2.getHealthInsurance() +
+                (weights.getEmployeeDiscountWeight() / 9) * job2.getEmployeeDiscount() +
+                (weights.getAdoptionWeight() / 9) * (job2.getAdoptionAssistance() / 5));
+
+        return new float[]{jobScore1, jobScore2};
+    }
 }

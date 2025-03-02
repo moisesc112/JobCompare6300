@@ -11,6 +11,10 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class AdjustCompareSettings extends AppCompatActivity {
+
+    private JobDatabaseHelper jobDatabaseHelper = new JobDatabaseHelper(this);
+    private JobScoreWeights jobScoreWeights = new JobScoreWeights();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
