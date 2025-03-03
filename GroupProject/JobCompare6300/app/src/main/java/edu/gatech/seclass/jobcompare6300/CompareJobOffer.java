@@ -23,7 +23,7 @@ public class CompareJobOffer extends AppCompatActivity {
     private JobRecyclerViewAdapter jobRecyclerViewAdapter;
     private List<Job> jobList;
     private List<Job> selectedJobs;
-    List<Job> sortedList;
+    List<Job> sortedList = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
