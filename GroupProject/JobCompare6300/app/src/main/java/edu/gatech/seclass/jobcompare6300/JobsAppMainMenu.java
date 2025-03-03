@@ -11,7 +11,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity extends AppCompatActivity {
+public class JobsAppMainMenu extends AppCompatActivity {
+    // TODO: define jobOffers and currentJob here
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,20 +26,20 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-            Button btnNavToCurrent = (Button) findViewById(R.id.currentjobdetail_btn);
-            btnNavToCurrent.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Intent intent = new Intent(MainActivity.this, CurrentJobDetails.class);
-                    startActivity(intent);
+        Button btnNavToCurrent = (Button) findViewById(R.id.currentjobdetail_btn);
+        btnNavToCurrent.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(JobsAppMainMenu.this, CurrentJobDetails.class);
+                startActivity(intent);
 
-                }
-            });
+            }
+        });
         Button btnNavToJobOffer = (Button) findViewById(R.id.joboffers_btn);
         btnNavToJobOffer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, JobOfferDetails.class);
+                Intent intent = new Intent(JobsAppMainMenu.this, JobOfferDetails.class);
                 startActivity(intent);
 
             }
@@ -46,7 +48,7 @@ public class MainActivity extends AppCompatActivity {
         btnNavToAdjSettings.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, AdjustCompareSettings.class);
+                Intent intent = new Intent(JobsAppMainMenu.this, AdjustCompareSettings.class);
                 startActivity(intent);
 
             }
@@ -55,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
         btnNavToJobOfferComp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, CompareJobOffer.class);
+                Intent intent = new Intent(JobsAppMainMenu.this, CompareJobOffer.class);
                 startActivity(intent);
 
             }

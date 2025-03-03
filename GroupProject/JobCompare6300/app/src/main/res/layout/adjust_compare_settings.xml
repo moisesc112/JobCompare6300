@@ -44,7 +44,7 @@
                 android:textAlignment="viewStart" />
 
             <EditText
-                android:id="@+id/editTextNumber13"
+                android:id="@+id/salaryWeightInput"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -67,7 +67,7 @@
                 android:textAlignment="viewStart" />
 
             <EditText
-                android:id="@+id/editTextNumber3"
+                android:id="@+id/bonusWeightInput"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -89,7 +89,7 @@
                 android:textAlignment="viewStart" />
 
             <EditText
-                android:id="@+id/editTextNumber4"
+                android:id="@+id/tuitionWeightInput"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -111,7 +111,7 @@
                 android:textAlignment="viewStart" />
 
             <EditText
-                android:id="@+id/editTextNumberDecimal"
+                android:id="@+id/healthInsuranceWeightInput"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -133,7 +133,7 @@
                 android:textAlignment="viewStart" />
 
             <EditText
-                android:id="@+id/editTextNumberDecimal2"
+                android:id="@+id/employeeDiscountWeightInput"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -155,7 +155,7 @@
                 android:textAlignment="viewStart" />
 
             <EditText
-                android:id="@+id/editTextNumber5"
+                android:id="@+id/adoptionWeightInput"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
