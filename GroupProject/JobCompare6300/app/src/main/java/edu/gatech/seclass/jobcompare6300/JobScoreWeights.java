@@ -12,7 +12,7 @@ public class JobScoreWeights {
     private String id;
 
     public JobScoreWeights() {
-        id = UUID.randomUUID().toString();
+        id = "1";
         salaryWeight = 1;
         bonusWeight = 1;
         tuitionWeight = 1;
@@ -23,7 +23,6 @@ public class JobScoreWeights {
 
     public String getId() {
         return id;
-
     }
 
     public void setId(String id) {
