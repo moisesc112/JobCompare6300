@@ -11,7 +11,6 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Objects;
-import java.util.UUID;
 
 public class JobOfferDetails extends AppCompatActivity {
     // TextInputEditTexts

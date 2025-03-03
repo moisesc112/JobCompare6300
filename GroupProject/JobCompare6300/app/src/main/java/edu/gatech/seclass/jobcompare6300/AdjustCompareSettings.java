@@ -12,7 +12,6 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Objects;
-import java.util.UUID;
 
 public class AdjustCompareSettings extends AppCompatActivity {
 
@@ -24,16 +23,21 @@ public class AdjustCompareSettings extends AppCompatActivity {
     private EditText textInputAdoptionWeight;
 
     private Button cancelButton;
-    private Button saveButton;
+    private Button savebutton;
 
-    private JobDatabaseHelper jobDatabaseHelper = new JobDatabaseHelper(this);
+    public JobDatabaseHelper jobDatabaseHelper;
+
+    public JobDatabaseHelper getJobDatabaseHelper() {
+        return jobDatabaseHelper;
+    }
     private JobScoreWeights jobScoreWeights = new JobScoreWeights();
-//    JobScoreWeights currentWeights = jobDatabaseHelper.getWeights();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        jobDatabaseHelper = new JobDatabaseHelper(this);
+//        JobScoreWeights currentWeights = jobDatabaseHelper.getWeights();
         setContentView(R.layout.adjust_compare_settings);
 
         textInputSalaryWeight = findViewById(R.id.salaryWeightInput);
@@ -50,10 +54,13 @@ public class AdjustCompareSettings extends AppCompatActivity {
 //        textInputAdoptionWeight.setHint("Current weight is: " + currentWeights.getAdoptionWeight());
 
         cancelButton = findViewById(R.id.cancelbutton);
-        saveButton = findViewById(R.id.savebutton);
+        savebutton = findViewById(R.id.savebutton);
 
-        saveButton.setOnClickListener(v -> {
-            if (validateInputs()) {
+        savebutton.setOnClickListener(v -> {
+            if (noInputsEntered()) {
+                Toast.makeText(AdjustCompareSettings.this, "No changes made. Click cancel to navigate to main menu.", Toast.LENGTH_SHORT).show();
+            }
+            else if (validateInputs()) {
                 jobScoreWeights.setSalaryWeight(Integer.parseInt(Objects.requireNonNull(textInputSalaryWeight.getText()).toString()));
                 jobScoreWeights.setBonusWeight(Integer.parseInt(Objects.requireNonNull(textInputBonusWeight.getText()).toString()));
                 jobScoreWeights.setTuitionWeight(Integer.parseInt(Objects.requireNonNull(textInputTuitionWeight.getText()).toString()));
@@ -68,6 +75,11 @@ public class AdjustCompareSettings extends AppCompatActivity {
                 } else {
                     Toast.makeText(AdjustCompareSettings.this, "Error Saving Comparison Settings", Toast.LENGTH_SHORT).show();
                 }
+
+                // Navigate to the main menu
+                Intent intent = new Intent(AdjustCompareSettings.this, JobsAppMainMenu.class);
+                startActivity(intent);
+                finish();
             }
         });
 
@@ -81,54 +93,75 @@ public class AdjustCompareSettings extends AppCompatActivity {
         });
     }
 
+    private boolean noInputsEntered() {
+        boolean isEmpty = TextUtils.isEmpty(Objects.requireNonNull(textInputSalaryWeight.getText()).toString()) &&
+                TextUtils.isEmpty(Objects.requireNonNull(textInputBonusWeight.getText()).toString()) &&
+                TextUtils.isEmpty(Objects.requireNonNull(textInputTuitionWeight.getText()).toString()) &&
+                TextUtils.isEmpty(Objects.requireNonNull(textInputHealthInsuranceWeight.getText()).toString()) &&
+                TextUtils.isEmpty(Objects.requireNonNull(textInputEmployeeDiscountWeight.getText()).toString()) &&
+                TextUtils.isEmpty(Objects.requireNonNull(textInputAdoptionWeight.getText()).toString());
+
+        // If all weights are empty, also valid because default is 1 already
+
+        return isEmpty;
+    }
+
     private boolean validateInputs() {
 
         boolean isValid = true;
 
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputSalaryWeight.getText()).toString()) ||
-                !isValidWeight(Objects.requireNonNull(textInputSalaryWeight.getText()).toString())) {
+                !isValidWeight(Objects.requireNonNull(textInputSalaryWeight.getText()).toString(), textInputSalaryWeight)) {
             textInputSalaryWeight.setError("Salary Weight is missing or is not an integer 0-9");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputBonusWeight.getText()).toString()) ||
-                !isValidWeight(Objects.requireNonNull(textInputBonusWeight.getText()).toString())) {
-            textInputBonusWeight.setError("Salary Weight is missing or is not an integer 0-9");
+                !isValidWeight(Objects.requireNonNull(textInputBonusWeight.getText()).toString(), textInputBonusWeight)) {
+            textInputBonusWeight.setError("Bonus Weight is missing or is not an integer 0-9");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputTuitionWeight.getText()).toString()) ||
-                !isValidWeight(Objects.requireNonNull(textInputTuitionWeight.getText()).toString())) {
+                !isValidWeight(Objects.requireNonNull(textInputTuitionWeight.getText()).toString(), textInputTuitionWeight)) {
             textInputTuitionWeight.setError("Tuition Weight is missing or is not an integer 0-9");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputHealthInsuranceWeight.getText()).toString()) ||
-                !isValidWeight(Objects.requireNonNull(textInputHealthInsuranceWeight.getText()).toString())) {
+                !isValidWeight(Objects.requireNonNull(textInputHealthInsuranceWeight.getText()).toString(), textInputHealthInsuranceWeight)) {
             textInputHealthInsuranceWeight.setError("Health Insurance Weight is missing or is not an integer 0-9");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputEmployeeDiscountWeight.getText()).toString()) ||
-                !isValidWeight(Objects.requireNonNull(textInputEmployeeDiscountWeight.getText()).toString())) {
+                !isValidWeight(Objects.requireNonNull(textInputEmployeeDiscountWeight.getText()).toString(), textInputEmployeeDiscountWeight)) {
             textInputEmployeeDiscountWeight.setError("Employee Discount Weight is missing or is not an integer 0-9");
             isValid = false;
         }
         if (TextUtils.isEmpty(Objects.requireNonNull(textInputAdoptionWeight.getText()).toString()) ||
-                !isValidWeight(Objects.requireNonNull(textInputAdoptionWeight.getText()).toString())) {
+                !isValidWeight(Objects.requireNonNull(textInputAdoptionWeight.getText()).toString(), textInputAdoptionWeight)) {
             textInputAdoptionWeight.setError("Adoption Weight is missing or is not an integer 0-9");
             isValid = false;
         }
-        // If all weights are empty, also valid because default is 1 already
-        if (TextUtils.isEmpty(Objects.requireNonNull(textInputSalaryWeight.getText()).toString()) &&
-                TextUtils.isEmpty(Objects.requireNonNull(textInputBonusWeight.getText()).toString()) &&
-                TextUtils.isEmpty(Objects.requireNonNull(textInputTuitionWeight.getText()).toString()) &&
-                TextUtils.isEmpty(Objects.requireNonNull(textInputHealthInsuranceWeight.getText()).toString()) &&
-                TextUtils.isEmpty(Objects.requireNonNull(textInputEmployeeDiscountWeight.getText()).toString()) &&
-                TextUtils.isEmpty(Objects.requireNonNull(textInputAdoptionWeight.getText()).toString())) {
-            isValid = true;
-        }
+
         return isValid;
     }
 
-    private boolean isValidWeight(String text) {
-        return text.matches("[0-9]"); // Matches only a single digit 0-9
+    private boolean isValidWeight(String text, EditText field) {
+        if (TextUtils.isEmpty(text)) {
+            field.setError("Weight is required");
+            return false;
+        }
+
+        try {
+            int value = Integer.parseInt(text);
+            if (value < 0 || value > 9) {
+                field.setError("Weight must be between 0 and 9");
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            field.setError("Weight must be a valid integer");
+            return false;
+        }
+
+        return true;
     }
 }
 
