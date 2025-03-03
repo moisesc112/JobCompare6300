@@ -17,6 +17,15 @@ public class Job {
     private float healthInsurance;
     private float employeeDiscount;
     private float adoptionAssistance;
+    private int currentJob;
+
+    public void setCurrentJob(int currentJob) {
+        this.currentJob = currentJob;
+    }
+
+    public int getCurrentJob() {
+        return currentJob;
+    }
 
     public String getJobTitle() {
         return title;

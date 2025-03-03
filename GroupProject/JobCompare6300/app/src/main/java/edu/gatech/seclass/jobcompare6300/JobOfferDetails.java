@@ -35,13 +35,17 @@ public class JobOfferDetails extends AppCompatActivity {
 
     private Job job = new Job();
 
-    private JobDatabaseHelper jobDatabaseHelper = new JobDatabaseHelper(this);
+    public JobDatabaseHelper jobDatabaseHelper;
+
+    public JobDatabaseHelper getJobDatabaseHelper() {
+        return jobDatabaseHelper;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-
+        jobDatabaseHelper = new JobDatabaseHelper(this);
         setContentView(R.layout.job_offer_details);
         //   ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.), (v, insets) -> {
         //      Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -80,6 +84,7 @@ public class JobOfferDetails extends AppCompatActivity {
                 job.setHealthInsurance(Float.parseFloat(Objects.requireNonNull(textInputHealthInsurance.getText()).toString()));
                 job.setEmployeeDiscount(Float.parseFloat(Objects.requireNonNull(textInputEmpDiscount.getText()).toString()));
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(textInputAdoption.getText()).toString()));
+                job.setCurrentJob(0);
 
                 long jobId = jobDatabaseHelper.addJob(job);
 
