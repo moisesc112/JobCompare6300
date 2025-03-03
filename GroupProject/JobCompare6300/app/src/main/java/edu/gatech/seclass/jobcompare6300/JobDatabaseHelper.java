@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class JobDatabaseHelper extends SQLiteOpenHelper {
 
@@ -28,14 +29,14 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_HEALTH_INSURANCE = "health_insurance";
     private static final String COLUMN_EMPLOYEE_DISCOUNT = "employee_discount";
     private static final String COLUMN_ADOPTION_ASSISTANCE = "adoption_assistance";
-
-    private static final String TABLE_WEIGHTS = "weights";
     private static final String COLUMN_WEIGHT_ID = "weight_id";
-    private static final String SALARY_WEIGHT = "salary_weight";
-    private static final String BONUS_WEIGHT = "bonus_weight";
-    private static final String TUITION_WEIGHT = "tuition_weight";
-    private static final String HEALTH_WEIGHT = "health_weight";
-    private static final String EMP_DISCOUNT_WEIGHT = "emp_discount_weight";
+    private static final String TABLE_WEIGHTS = "weights";
+    private static final String COLUMN_SALARY_WEIGHT = "salary_weight";
+    private static final String COLUMN_BONUS_WEIGHT = "bonus_weight";
+    private static final String COLUMN_TUITION_WEIGHT = "tuition_weight";
+    private static final String COLUMN_HEALTH_WEIGHT = "health_weight";
+    private static final String COLUMN_EMP_DISCOUNT_WEIGHT = "emp_discount_weight";
+    private static final String COLUMN_ADOPTION_WEIGHT = "adoption_weight";
 
     // SQL statement to create the jobs table
     private static final String CREATE_TABLE_JOBS =
@@ -54,6 +55,18 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
                     COLUMN_ADOPTION_ASSISTANCE + " REAL" +
                     ")";
 
+    // SQL statement to create the weights table
+    private static final String CREATE_TABLE_WEIGHTS =
+            "CREATE TABLE " + TABLE_WEIGHTS + "(" +
+                    COLUMN_WEIGHT_ID + " TEXT PRIMARY KEY," +
+                    COLUMN_SALARY_WEIGHT + " INTEGER," +
+                    COLUMN_BONUS_WEIGHT + " INTEGER," +
+                    COLUMN_TUITION_WEIGHT + " INTEGER," +
+                    COLUMN_HEALTH_WEIGHT + " INTEGER," +
+                    COLUMN_EMP_DISCOUNT_WEIGHT + " INTEGER," +
+                    COLUMN_ADOPTION_WEIGHT + " INTEGER" +
+                    ")";
+
     public JobDatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
@@ -61,12 +74,32 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(CREATE_TABLE_JOBS);
+        db.execSQL(CREATE_TABLE_WEIGHTS);
+
+        // insert default values for table_weights if empty
+//        Cursor cursor = db.query(TABLE_WEIGHTS, null, null, null, null, null, null);
+//        if (cursor.getCount() == 0) { // If no rows exist
+//            // Insert default weights row
+//            String defaultId = UUID.randomUUID().toString(); // Generate unique ID
+//            ContentValues defaultValues = new ContentValues();
+//            defaultValues.put(COLUMN_WEIGHT_ID, defaultId);
+//            defaultValues.put(COLUMN_SALARY_WEIGHT, 1);
+//            defaultValues.put(COLUMN_BONUS_WEIGHT, 1);
+//            defaultValues.put(COLUMN_TUITION_WEIGHT, 1);
+//            defaultValues.put(COLUMN_HEALTH_WEIGHT, 1);
+//            defaultValues.put(COLUMN_EMP_DISCOUNT_WEIGHT, 1);
+//            defaultValues.put(COLUMN_ADOPTION_WEIGHT, 1);
+//
+//            db.insert(TABLE_WEIGHTS, null, defaultValues);
+//        }
+//        cursor.close();
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Handle database upgrades if needed
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_JOBS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_WEIGHTS);
         onCreate(db);
     }
 
@@ -95,17 +128,36 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     public long addWeights(JobScoreWeights weights) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
-        values.put(COLUMN_WEIGHT_ID, weights.getId());
-        values.put(SALARY_WEIGHT, weights.getSalaryWeight());
-        values.put(BONUS_WEIGHT, weights.getBonusWeight());
-        values.put(TUITION_WEIGHT, weights.getTuitionWeight());
-        values.put(HEALTH_WEIGHT, weights.getHealthInsuranceWeight());
-        values.put(EMP_DISCOUNT_WEIGHT, weights.getEmployeeDiscountWeight());
+        values.put(COLUMN_SALARY_WEIGHT, weights.getSalaryWeight());
+        values.put(COLUMN_BONUS_WEIGHT, weights.getBonusWeight());
+        values.put(COLUMN_TUITION_WEIGHT, weights.getTuitionWeight());
+        values.put(COLUMN_HEALTH_WEIGHT, weights.getHealthInsuranceWeight());
+        values.put(COLUMN_EMP_DISCOUNT_WEIGHT, weights.getEmployeeDiscountWeight());
+        values.put(COLUMN_ADOPTION_WEIGHT, weights.getAdoptionWeight());
 
-        // Insert the row and get the ID
-        long id = db.insert(TABLE_WEIGHTS, null, values);
+        long id = db.update(TABLE_WEIGHTS, values, COLUMN_WEIGHT_ID + " = ?", new String[]{weights.getId()});
         db.close();
         return id;
+    }
+
+    public JobScoreWeights getWeights() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_WEIGHTS + " LIMIT 1", null);
+
+        JobScoreWeights weights = new JobScoreWeights(); // Default values
+
+        if (cursor.moveToFirst()) {
+            weights.setSalaryWeight(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_SALARY_WEIGHT)));
+            weights.setBonusWeight(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_BONUS_WEIGHT)));
+            weights.setTuitionWeight(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_TUITION_WEIGHT)));
+            weights.setHealthInsuranceWeight(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_HEALTH_WEIGHT)));
+            weights.setEmployeeDiscountWeight(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_EMP_DISCOUNT_WEIGHT)));
+            weights.setAdoptionWeight(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ADOPTION_WEIGHT)));
+        }
+
+        cursor.close();
+        db.close();
+        return weights;
     }
 
     public List<Job> getAllJobs() {
