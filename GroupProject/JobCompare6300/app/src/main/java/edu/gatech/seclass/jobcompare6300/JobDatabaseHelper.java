@@ -128,6 +128,7 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     public long addWeights(JobScoreWeights weights) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
+        values.put(COLUMN_WEIGHT_ID, "1");
         values.put(COLUMN_SALARY_WEIGHT, weights.getSalaryWeight());
         values.put(COLUMN_BONUS_WEIGHT, weights.getBonusWeight());
         values.put(COLUMN_TUITION_WEIGHT, weights.getTuitionWeight());

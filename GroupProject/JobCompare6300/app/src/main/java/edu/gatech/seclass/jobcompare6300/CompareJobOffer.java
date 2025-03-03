@@ -4,8 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -14,14 +12,18 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class CompareJobOffer extends AppCompatActivity {
     private JobDatabaseHelper jobDatabaseHelper;
+    private JobScoreWeights jobScoreWeights;
     private RecyclerView recyclerView;
     private JobRecyclerViewAdapter jobRecyclerViewAdapter;
     private List<Job> jobList;
     private List<Job> selectedJobs;
+    List<Job> sortedList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,13 +37,18 @@ public class CompareJobOffer extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         jobList = jobDatabaseHelper.getAllJobs();
+        jobScoreWeights = jobDatabaseHelper.getWeights();
+
         selectedJobs = new ArrayList<>();
 
         if (jobList.isEmpty()) {
             Toast.makeText(this, "No jobs found in database", Toast.LENGTH_SHORT).show();
         }
+        else {
+            jobRanking();
+        }
 
-        jobRecyclerViewAdapter = new JobRecyclerViewAdapter(jobList, new JobRecyclerViewAdapter.OnJobSelectedListener() {
+        jobRecyclerViewAdapter = new JobRecyclerViewAdapter(sortedList, new JobRecyclerViewAdapter.OnJobSelectedListener() {
             @Override
             public void onJobSelected(Job job, boolean isSelected) {
                 if(isSelected) {
@@ -78,6 +85,29 @@ public class CompareJobOffer extends AppCompatActivity {
             }
         });
 
+    }
+
+    private void jobRanking() {
+        sortedList = new ArrayList<>(jobList);
+        Collections.sort(sortedList, new Comparator<Job>() {
+            @Override
+            public int compare(Job job1, Job job2) {
+                float score1 = computeJobScore(job1, jobScoreWeights);
+                float score2 = computeJobScore(job2, jobScoreWeights);
+                return Float.compare(score2, score1);
+            }
+        });
+    }
+
+    private float computeJobScore(Job job, JobScoreWeights weights) {
+        float jobScore = ((weights.getSalaryWeight() / 9.0f) * job.getSalary() +
+                (weights.getBonusWeight() / 9.0f) * job.getBonus() +
+                (weights.getTuitionWeight() / 9.0f) * job.getTuitionReimbursement() +
+                (weights.getHealthInsuranceWeight() / 9.0f) * job.getHealthInsurance() +
+                (weights.getEmployeeDiscountWeight() / 9.0f) * job.getEmployeeDiscount() +
+                (weights.getAdoptionWeight() / 9.0f) * (job.getAdoptionAssistance() / 5));
+
+        return jobScore;
     }
 
 }
