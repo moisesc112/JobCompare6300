@@ -38,7 +38,19 @@ public class JobOfferDetails extends AppCompatActivity {
 
     private Job job = new Job();
 
-    private JobDatabaseHelper jobDatabaseHelper = new JobDatabaseHelper(this);
+    private JobDatabaseHelper jobDatabaseHelper;
+
+    public JobOfferDetails(JobDatabaseHelper jobDatabaseHelper) {
+        this.jobDatabaseHelper = jobDatabaseHelper;
+    }
+
+    public JobOfferDetails() {
+        jobDatabaseHelper = new JobDatabaseHelper(this);
+    }
+
+    public void setJobDatabaseHelper(JobDatabaseHelper jobDatabaseHelper) {
+        this.jobDatabaseHelper = jobDatabaseHelper;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,6 +95,7 @@ public class JobOfferDetails extends AppCompatActivity {
                 job.setHealthInsurance(Float.parseFloat(Objects.requireNonNull(textInputHealthInsurance.getText()).toString()));
                 job.setEmployeeDiscount(Float.parseFloat(Objects.requireNonNull(textInputEmpDiscount.getText()).toString()));
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(textInputAdoption.getText()).toString()));
+                job.setCurrentJob(0);
 
                 long jobId = jobDatabaseHelper.addJob(job);
 

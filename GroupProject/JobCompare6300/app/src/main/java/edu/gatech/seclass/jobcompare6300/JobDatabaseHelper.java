@@ -28,6 +28,7 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_HEALTH_INSURANCE = "health_insurance";
     private static final String COLUMN_EMPLOYEE_DISCOUNT = "employee_discount";
     private static final String COLUMN_ADOPTION_ASSISTANCE = "adoption_assistance";
+    private static final String COLUMN_CURRENT_JOB = "current_job";
 
     private static final String TABLE_WEIGHTS = "weights";
     private static final String COLUMN_WEIGHT_ID = "weight_id";
@@ -46,12 +47,13 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
                     COLUMN_CITY + " TEXT," +
                     COLUMN_STATE + " TEXT," +
                     COLUMN_COST_OF_LIVING_INDEX + " INTEGER," +
-                    COLUMN_SALARY + " REAL," +
-                    COLUMN_BONUS + " REAL," +
-                    COLUMN_TUITION_REIMBURSEMENT + " REAL," +
-                    COLUMN_HEALTH_INSURANCE + " REAL," +
-                    COLUMN_EMPLOYEE_DISCOUNT + " REAL," +
-                    COLUMN_ADOPTION_ASSISTANCE + " REAL" +
+                    COLUMN_SALARY + " INTEGER," +
+                    COLUMN_BONUS + " INTEGER," +
+                    COLUMN_TUITION_REIMBURSEMENT + " INTEGER," +
+                    COLUMN_HEALTH_INSURANCE + " INTEGER," +
+                    COLUMN_EMPLOYEE_DISCOUNT + " INTEGER," +
+                    COLUMN_ADOPTION_ASSISTANCE + " INTEGER," +
+                    COLUMN_CURRENT_JOB + " INTEGER DEFAULT 0" +
                     ")";
 
     public JobDatabaseHelper(Context context) {
@@ -85,6 +87,7 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
         values.put(COLUMN_HEALTH_INSURANCE, job.getHealthInsurance());
         values.put(COLUMN_EMPLOYEE_DISCOUNT, job.getEmployeeDiscount());
         values.put(COLUMN_ADOPTION_ASSISTANCE, job.getAdoptionAssistance());
+        values.put(COLUMN_CURRENT_JOB, job.getCurrentJob());
 
         // Insert the row and get the ID
         long id = db.insert(TABLE_JOBS, null, values);
@@ -131,6 +134,7 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
                 int healthInsuranceIndex = cursor.getColumnIndex(COLUMN_HEALTH_INSURANCE);
                 int empDiscountIndex = cursor.getColumnIndex(COLUMN_EMPLOYEE_DISCOUNT);
                 int adoptionIndex = cursor.getColumnIndex(COLUMN_ADOPTION_ASSISTANCE);
+                int currentJobIndex = cursor.getColumnIndex(COLUMN_CURRENT_JOB);
 
                 if (jobId != -1) {
                     job.setId(cursor.getString(jobId));
@@ -167,6 +171,9 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
                 }
                 if (adoptionIndex != -1) {
                     job.setAdoptionAssistance(cursor.getFloat(adoptionIndex));
+                }
+                if (currentJobIndex != -1) {
+                    job.setCurrentJob(cursor.getInt(currentJobIndex));
                 }
 
                 jobList.add(job);
