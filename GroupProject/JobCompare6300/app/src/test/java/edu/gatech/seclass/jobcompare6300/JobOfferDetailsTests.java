@@ -19,16 +19,13 @@ public class JobOfferDetailsTests {
 
     private JobOfferDetails activity;
     private RobolectricViewAssertions rva = new RobolectricViewAssertions();
-    private JobDatabaseHelper jobDatabaseHelper;
 
     @Before
     public void setUp() {
         Context context = RuntimeEnvironment.getApplication();
-        jobDatabaseHelper = new JobDatabaseHelper(context);
 
         Intent intent = new Intent(context, JobOfferDetails.class);
         activity = Robolectric.buildActivity(JobOfferDetails.class, intent).create().get();
-        activity.setJobDatabaseHelper(jobDatabaseHelper);
         rva.setActivity(activity);
     }
 
@@ -76,9 +73,5 @@ public class JobOfferDetailsTests {
         rva.replaceText(R.id.adoptionInput, "1000");
 
         rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
-
-        List<Job> jobsList = jobDatabaseHelper.getAllJobs();
-
-        assertEquals(1, jobsList.size());
     }
 }

@@ -35,25 +35,17 @@ public class JobOfferDetails extends AppCompatActivity {
 
     private Job job = new Job();
 
-    private JobDatabaseHelper jobDatabaseHelper;
+    public JobDatabaseHelper jobDatabaseHelper;
 
-    public JobOfferDetails(JobDatabaseHelper jobDatabaseHelper) {
-        this.jobDatabaseHelper = jobDatabaseHelper;
-    }
-
-    public JobOfferDetails() {
-        jobDatabaseHelper = new JobDatabaseHelper(this);
-    }
-
-    public void setJobDatabaseHelper(JobDatabaseHelper jobDatabaseHelper) {
-        this.jobDatabaseHelper = jobDatabaseHelper;
+    public JobDatabaseHelper getJobDatabaseHelper() {
+        return jobDatabaseHelper;
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-
+        jobDatabaseHelper = new JobDatabaseHelper(this);
         setContentView(R.layout.job_offer_details);
         //   ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.), (v, insets) -> {
         //      Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
