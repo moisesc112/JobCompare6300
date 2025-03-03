@@ -57,7 +57,7 @@ public class JobOfferDetailsTests {
     }
 
     @Test(timeout = 500)
-    public void testOfferCreationFirstTime() {
+    public void testJobOfferValidInputs() {
         String jobTitle = "Software Engineer";
         String company = "Google";
         String city = "Atlanta";
