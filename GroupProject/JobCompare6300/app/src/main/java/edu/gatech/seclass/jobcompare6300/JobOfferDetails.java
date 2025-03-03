@@ -35,7 +35,7 @@ public class JobOfferDetails extends AppCompatActivity {
 
     private Job job = new Job();
 
-    public JobDatabaseHelper jobDatabaseHelper;
+    private JobDatabaseHelper jobDatabaseHelper;
 
     public JobDatabaseHelper getJobDatabaseHelper() {
         return jobDatabaseHelper;

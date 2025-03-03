@@ -6,6 +6,8 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import androidx.lifecycle.ViewModelProvider;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -38,6 +40,8 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_EMP_DISCOUNT_WEIGHT = "emp_discount_weight";
     private static final String COLUMN_ADOPTION_WEIGHT = "adoption_weight";
 
+    private static JobDatabaseHelper instance;
+
     // SQL statement to create the jobs table
     private static final String CREATE_TABLE_JOBS =
             "CREATE TABLE " + TABLE_JOBS + "(" +
@@ -69,6 +73,15 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
 
     public JobDatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    // This is a Singleton for the database, that way we can only have one instance of the database and maintain data consistency
+    public static synchronized JobDatabaseHelper getInstance(Context context) {
+        if (instance == null) {
+            // Use the application context
+            instance = new JobDatabaseHelper(context.getApplicationContext());
+        }
+        return instance;
     }
 
     @Override

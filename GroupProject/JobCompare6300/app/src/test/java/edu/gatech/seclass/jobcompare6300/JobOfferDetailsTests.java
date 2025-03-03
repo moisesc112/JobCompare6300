@@ -60,18 +60,41 @@ public class JobOfferDetailsTests {
 
     @Test(timeout = 500)
     public void testOfferCreationFirstTime() {
-        rva.replaceText(R.id.jobTitleInput, "Software Engineer");
-        rva.replaceText(R.id.companyInput, "Google");
-        rva.replaceText(R.id.cityInput, "Atlanta");
-        rva.replaceText(R.id.stateInput, "GA");
-        rva.replaceText(R.id.costOfLivingInput, "100");
-        rva.replaceText(R.id.salaryInput, "100000");
-        rva.replaceText(R.id.bonusInput, "10000");
-        rva.replaceText(R.id.tuitionInput, "5000");
-        rva.replaceText(R.id.healthInput, "100");
-        rva.replaceText(R.id.epsdInput, "100");
-        rva.replaceText(R.id.adoptionInput, "1000");
+        String jobTitle = "Software Engineer";
+        String company = "Google";
+        String city = "Atlanta";
+        String state = "GA";
+        String costOfLiving = "100";
+        String salary = "100000";
+        String bonus = "10000";
+        String tuition = "5000";
+        String health = "1000";
+        String epsd = "500";
+        String adoption = "2000";
+
+        rva.replaceText(R.id.jobTitleInput, jobTitle);
+        rva.replaceText(R.id.companyInput, company);
+        rva.replaceText(R.id.cityInput, city);
+        rva.replaceText(R.id.stateInput, state);
+        rva.replaceText(R.id.costOfLivingInput, costOfLiving);
+        rva.replaceText(R.id.salaryInput, salary);
+        rva.replaceText(R.id.bonusInput, bonus);
+        rva.replaceText(R.id.tuitionInput, tuition);
+        rva.replaceText(R.id.healthInput, health);
+        rva.replaceText(R.id.epsdInput, epsd);
+        rva.replaceText(R.id.adoptionInput, adoption);
 
         rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        rva.assertTextViewText(R.id.jobTitleInput, jobTitle);
+        rva.assertTextViewText(R.id.companyInput, company);
+        rva.assertTextViewText(R.id.cityInput, city);
+        rva.assertTextViewText(R.id.stateInput, state);
+        rva.assertTextViewText(R.id.costOfLivingInput, costOfLiving);
+        rva.assertTextViewText(R.id.salaryInput, salary);
+        rva.assertTextViewText(R.id.bonusInput, bonus);
+        rva.assertTextViewText(R.id.tuitionInput, tuition);
+        rva.assertTextViewText(R.id.healthInput, health);
+        rva.assertTextViewText(R.id.epsdInput, epsd);
     }
 }
