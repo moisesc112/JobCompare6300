@@ -1,5 +1,6 @@
 package edu.gatech.seclass.jobcompare6300;
 
+import java.util.UUID;
 public class JobScoreWeights {
     private int salaryWeight;
     private int bonusWeight;
@@ -11,6 +12,7 @@ public class JobScoreWeights {
     private String id;
 
     public JobScoreWeights() {
+        id = UUID.randomUUID().toString();
         salaryWeight = 1;
         bonusWeight = 1;
         tuitionWeight = 1;
