@@ -74,7 +74,7 @@ public class AdjustCompareSettings extends AppCompatActivity {
         cancelButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AdjustCompareSettings.this, MainActivity.class);
+                Intent intent = new Intent(AdjustCompareSettings.this, JobsAppMainMenu.class);
                 startActivity(intent);
 
             }
