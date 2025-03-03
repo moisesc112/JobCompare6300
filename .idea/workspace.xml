@@ -5,10 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2c1258dd-ad30-47b4-b7da-1a504f8bf3dd" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/GroupProject/Weekly-Reports/ylee936-d3.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GroupProject/Design-Team/design-description.md" beforeDir="false" afterPath="$PROJECT_DIR$/GroupProject/Design-Team/design-description.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GroupProject/Weekly-Reports/design-discussion.md" beforeDir="false" afterPath="$PROJECT_DIR$/GroupProject/Design-Team/design-discussion.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GroupProject/Weekly-Reports/ylee936-d1.md" beforeDir="false" afterPath="$PROJECT_DIR$/GroupProject/Weekly-Reports/ylee936-d1.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GroupProject/Docs/DesignDocument.md" beforeDir="false" afterPath="$PROJECT_DIR$/GroupProject/Docs/DesignDocument.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,9 +17,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="2sbUAAtuObW5l4HJJIY3E5Zcy8S" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -30,9 +29,9 @@
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "yeahwon/development",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/yeahwonlee/Documents/MSCS/CS6300-SDP/6300Spring25Team134",
+    "last_opened_file_path": "/Users/yeahwonlee/Documents/MSCS/CS6300-SDP/6300Spring25Team134/GroupProject/Weekly-Reports",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -43,6 +42,7 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/GroupProject/Weekly-Reports" />
       <recent name="$PROJECT_DIR$/GroupProject/Design-Individual/ylee936" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
