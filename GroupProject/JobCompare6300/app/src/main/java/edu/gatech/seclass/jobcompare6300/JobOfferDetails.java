@@ -184,10 +184,9 @@ public class JobOfferDetails extends AppCompatActivity {
     }
 
     private boolean numbersOnly(String text) {
+        if (Integer.parseInt(text) <= 0) {
+            return false;
+        }
         return text.matches("[0-9]+");
-    }
-
-    private boolean decimalsOnly(String text) {
-        return text.matches("[0-9]+\\.[0-9]+");
     }
 }
