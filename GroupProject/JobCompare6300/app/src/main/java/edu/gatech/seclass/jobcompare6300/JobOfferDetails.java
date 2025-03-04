@@ -178,7 +178,7 @@ public class JobOfferDetails extends AppCompatActivity {
     }
 
     private boolean lettersOnly(String text) {
-        return text.matches("[a-zA-Z]+");
+        return text.matches("[a-z A-Z]+");
     }
 
     private boolean numbersOnly(String text) {
