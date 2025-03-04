@@ -177,7 +177,6 @@ public class CurrentJobDetails extends AppCompatActivity {
             isValid = false;
         }
 
-
         return isValid;
     }
 
@@ -186,6 +185,10 @@ public class CurrentJobDetails extends AppCompatActivity {
     }
 
     private boolean numbersOnly(String text) {
+
+        if (Integer.parseInt(text) <= 0) {
+            return false;
+        }
         return text.matches("[0-9]+");
     }
 }
