@@ -108,9 +108,6 @@ public class CurrentJobDetails extends AppCompatActivity {
 
             }
 
-            Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
-            startActivity(intent);
-
         });
         Button btnNavToCancelMain = (Button) findViewById(R.id.cancelbutton);
         btnNavToCancelMain.setOnClickListener(v -> {
@@ -185,7 +182,7 @@ public class CurrentJobDetails extends AppCompatActivity {
     }
 
     private boolean lettersOnly(String text) {
-        return text.matches("[a-zA-Z]+");
+        return text.matches("[a-z A-Z]+");
     }
 
     private boolean numbersOnly(String text) {
