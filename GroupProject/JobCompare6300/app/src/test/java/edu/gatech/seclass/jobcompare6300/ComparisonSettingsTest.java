@@ -22,6 +22,9 @@ public class ComparisonSettingsTest {
     public void setUp() {
         Context context = RuntimeEnvironment.getApplication();
 
+        // Delete the database to clear any cached data
+        context.deleteDatabase("job_database");
+
         Intent intent = new Intent(context, ComparisonSettings.class);
         activity = Robolectric.buildActivity(ComparisonSettings.class, intent).create().get();
         rva.setActivity(activity);
