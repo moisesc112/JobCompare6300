@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Objects;
 
-public class AdjustCompareSettings extends AppCompatActivity {
+public class ComparisonSettings extends AppCompatActivity {
 
     private EditText textInputSalaryWeight;
     private EditText textInputBonusWeight;
@@ -37,28 +37,28 @@ public class AdjustCompareSettings extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         jobDatabaseHelper = new JobDatabaseHelper(this);
-//        JobScoreWeights currentWeights = jobDatabaseHelper.getWeights();
+        JobScoreWeights currentWeights = jobDatabaseHelper.getWeights();
         setContentView(R.layout.adjust_compare_settings);
 
         textInputSalaryWeight = findViewById(R.id.salaryWeightInput);
-//        textInputSalaryWeight.setHint("Current weight is: " + currentWeights.getSalaryWeight());
+        textInputSalaryWeight.setHint("Current weight is: " + currentWeights.getSalaryWeight());
         textInputBonusWeight = findViewById(R.id.bonusWeightInput);
-//        textInputBonusWeight.setHint("Current weight is: " + currentWeights.getBonusWeight());
+        textInputBonusWeight.setHint("Current weight is: " + currentWeights.getBonusWeight());
         textInputTuitionWeight = findViewById(R.id.tuitionWeightInput);
-//        textInputTuitionWeight.setHint("Current weight is: " + currentWeights.getTuitionWeight());
+        textInputTuitionWeight.setHint("Current weight is: " + currentWeights.getTuitionWeight());
         textInputHealthInsuranceWeight = findViewById(R.id.healthInsuranceWeightInput);
-//        textInputHealthInsuranceWeight.setHint("Current weight is: " + currentWeights.getHealthInsuranceWeight());
+        textInputHealthInsuranceWeight.setHint("Current weight is: " + currentWeights.getHealthInsuranceWeight());
         textInputEmployeeDiscountWeight = findViewById(R.id.employeeDiscountWeightInput);
-//        textInputEmployeeDiscountWeight.setHint("Current weight is: " + currentWeights.getEmployeeDiscountWeight());
+        textInputEmployeeDiscountWeight.setHint("Current weight is: " + currentWeights.getEmployeeDiscountWeight());
         textInputAdoptionWeight = findViewById(R.id.adoptionWeightInput);
-//        textInputAdoptionWeight.setHint("Current weight is: " + currentWeights.getAdoptionWeight());
+        textInputAdoptionWeight.setHint("Current weight is: " + currentWeights.getAdoptionWeight());
 
         cancelButton = findViewById(R.id.cancelbutton);
         savebutton = findViewById(R.id.savebutton);
 
         savebutton.setOnClickListener(v -> {
             if (noInputsEntered()) {
-                Toast.makeText(AdjustCompareSettings.this, "No changes made. Click cancel to navigate to main menu.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ComparisonSettings.this, "No changes made. Click cancel to navigate to main menu.", Toast.LENGTH_SHORT).show();
             }
             else if (validateInputs()) {
                 jobScoreWeights.setSalaryWeight(Integer.parseInt(Objects.requireNonNull(textInputSalaryWeight.getText()).toString()));
@@ -71,13 +71,13 @@ public class AdjustCompareSettings extends AppCompatActivity {
                 long jobScoreWeightsId = jobDatabaseHelper.addWeights(jobScoreWeights);
 
                 if (jobScoreWeightsId != -1) {
-                    Toast.makeText(AdjustCompareSettings.this, "Comparison Settings Saved Successfully!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ComparisonSettings.this, "Comparison Settings Saved Successfully!", Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(AdjustCompareSettings.this, "Error Saving Comparison Settings", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ComparisonSettings.this, "Error Saving Comparison Settings", Toast.LENGTH_SHORT).show();
                 }
 
                 // Navigate to the main menu
-                Intent intent = new Intent(AdjustCompareSettings.this, JobsAppMainMenu.class);
+                Intent intent = new Intent(ComparisonSettings.this, JobsAppMainMenu.class);
                 startActivity(intent);
                 finish();
             }
@@ -86,7 +86,7 @@ public class AdjustCompareSettings extends AppCompatActivity {
         cancelButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AdjustCompareSettings.this, JobsAppMainMenu.class);
+                Intent intent = new Intent(ComparisonSettings.this, JobsAppMainMenu.class);
                 startActivity(intent);
 
             }
