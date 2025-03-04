@@ -57,8 +57,11 @@ public class ComparisonSettings extends AppCompatActivity {
         savebutton = findViewById(R.id.savebutton);
 
         savebutton.setOnClickListener(v -> {
+
             if (noInputsEntered()) {
-                Toast.makeText(ComparisonSettings.this, "No changes made. Click cancel to navigate to main menu.", Toast.LENGTH_SHORT).show();
+                runOnUiThread(() ->
+                        Toast.makeText(ComparisonSettings.this, "No changes made. Click cancel to navigate to main menu.", Toast.LENGTH_SHORT).show()
+                );
             }
             else if (validateInputs()) {
                 jobScoreWeights.setSalaryWeight(Integer.parseInt(Objects.requireNonNull(textInputSalaryWeight.getText()).toString()));
@@ -70,11 +73,13 @@ public class ComparisonSettings extends AppCompatActivity {
 
                 long jobScoreWeightsId = jobDatabaseHelper.addWeights(jobScoreWeights);
 
-                if (jobScoreWeightsId != -1) {
-                    Toast.makeText(ComparisonSettings.this, "Comparison Settings Saved Successfully!", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(ComparisonSettings.this, "Error Saving Comparison Settings", Toast.LENGTH_SHORT).show();
-                }
+                runOnUiThread(() -> {
+                    if (jobScoreWeightsId != -1) {
+                        Toast.makeText(ComparisonSettings.this, "Comparison Settings Saved Successfully!", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(ComparisonSettings.this, "Error Saving Comparison Settings", Toast.LENGTH_SHORT).show();
+                    }
+                });
 
                 // Navigate to the main menu
                 Intent intent = new Intent(ComparisonSettings.this, JobsAppMainMenu.class);

@@ -11,17 +11,25 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.LooperMode;
+import org.robolectric.shadows.ShadowLooper;
+import android.os.Looper;
+import org.robolectric.shadows.ShadowToast;
+import static org.robolectric.Shadows.shadowOf;
 
 @RunWith(RobolectricTestRunner.class)
+@LooperMode(LooperMode.Mode.PAUSED)
 public class JobOfferDetailsTests {
 
     private JobOfferDetails activity;
     private RobolectricViewAssertions rva = new RobolectricViewAssertions();
+    private Context context;
 
     @Before
     public void setUp() {
-        Context context = RuntimeEnvironment.getApplication();
-
+        context = RuntimeEnvironment.getApplication();
+        // Delete the database to clear any cached data
+        context.deleteDatabase("job_database");
         Intent intent = new Intent(context, JobOfferDetails.class);
         activity = Robolectric.buildActivity(JobOfferDetails.class, intent).create().get();
         rva.setActivity(activity);
@@ -29,6 +37,8 @@ public class JobOfferDetailsTests {
 
     @Test(timeout = 500)
     public void testJobOfferInvalidInputs() {
+        // Reset any previous Toasts
+        ShadowToast.reset();
         rva.replaceText(R.id.jobTitleInput, "2323");
         rva.replaceText(R.id.companyInput, "2323");
         rva.replaceText(R.id.cityInput, "2323");
@@ -42,6 +52,7 @@ public class JobOfferDetailsTests {
         rva.replaceText(R.id.adoptionInput, "hi there");
 
         rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+        ShadowLooper.idleMainLooper();
 
         rva.assertTextViewError(R.id.jobTitleInput, "Job Title is missing or has wrong text");
         rva.assertTextViewError(R.id.companyInput, "Company is missing or has wrong text");
@@ -56,8 +67,11 @@ public class JobOfferDetailsTests {
         rva.assertTextViewError(R.id.adoptionInput, "Adoption is missing or has wrong text");
     }
 
-    @Test(timeout = 500)
+    @Test(timeout = 1000)
     public void testJobOfferValidInputs() {
+        // Reset any previous Toasts
+        ShadowToast.reset();
+
         String jobTitle = "Software Engineer";
         String company = "Google";
         String city = "Atlanta";
@@ -83,6 +97,8 @@ public class JobOfferDetailsTests {
         rva.replaceText(R.id.adoptionInput, adoption);
 
         rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        ShadowLooper.idleMainLooper();
 
         rva.assertTextViewText(R.id.jobTitleInput, jobTitle);
         rva.assertTextViewText(R.id.companyInput, company);

@@ -87,11 +87,13 @@ public class JobOfferDetails extends AppCompatActivity {
 
                 long jobId = jobDatabaseHelper.addJob(job);
 
-                if (jobId != -1) {
-                    Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
-                }
+                runOnUiThread(() -> {
+                    if (jobId != -1) {
+                        Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                    }
+                });
             }
         });
 
