@@ -30,7 +30,7 @@
             android:exported="true">
         </activity>
         <activity
-            android:name=".AdjustCompareSettings"
+            android:name=".ComparisonSettings"
             android:exported="true">
         </activity>
         <activity
