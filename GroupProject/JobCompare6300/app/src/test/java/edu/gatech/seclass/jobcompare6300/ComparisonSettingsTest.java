@@ -14,7 +14,7 @@ import org.robolectric.RuntimeEnvironment;
 
 @RunWith(RobolectricTestRunner.class)
 public class ComparisonSettingsTest {
-    private AdjustCompareSettings activity;
+    private ComparisonSettings activity;
     private JobDatabaseHelper jobDatabaseHelper;
     private RobolectricViewAssertions rva = new RobolectricViewAssertions();
 
@@ -22,8 +22,8 @@ public class ComparisonSettingsTest {
     public void setUp() {
         Context context = RuntimeEnvironment.getApplication();
 
-        Intent intent = new Intent(context, AdjustCompareSettings.class);
-        activity = Robolectric.buildActivity(AdjustCompareSettings.class, intent).create().get();
+        Intent intent = new Intent(context, ComparisonSettings.class);
+        activity = Robolectric.buildActivity(ComparisonSettings.class, intent).create().get();
         rva.setActivity(activity);
 
         jobDatabaseHelper = new JobDatabaseHelper(context);
