@@ -8,61 +8,71 @@
     tools:context=".MainActivity">
 
     <LinearLayout
-        android:layout_width="436dp"
-        android:layout_height="734dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="1dp">
+        android:padding="16dp"
+        android:background="@android:color/white"
+        android:gravity="center_horizontal">
 
-        <EditText
-            android:id="@+id/editTextText"
+        <!-- Main Menu Title -->
+        <TextView
+            android:id="@+id/appTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ems="10"
-            android:inputType="text"
-            android:text="Job Compare App"
-            android:textAlignment="center" />
+            android:gravity="center"
+            android:paddingBottom="16dp"
+            android:text="Job Compare Main Menu"
+            android:textAlignment="viewStart"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
+        <!-- Button: Enter or Edit Current Job -->
         <Button
-            android:id="@+id/currentjobdetail_btn"
-            android:layout_width="333dp"
-            android:layout_height="82dp"
-            android:text="Enter or Edit Current Job Details"
-            android:textAlignment="center" />
+            android:id="@+id/current_job_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter or Edit Current Job"
+            android:padding="12dp"
+            android:background="@android:color/darker_gray"
+            android:textColor="@android:color/white"
+            android:textAlignment="viewStart" />
 
+        <!-- Button: Enter Job Offers -->
         <Button
-            android:id="@+id/joboffers_btn"
-            android:layout_width="334dp"
-            android:layout_height="77dp"
+            android:id="@+id/enter_job_offers_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="Enter Job Offers"
-            android:textAlignment="center" />
-
-        <LinearLayout
+            android:padding="12dp"
+            android:background="@android:color/darker_gray"
+            android:textColor="@android:color/white"
+            android:textAlignment="viewStart"
+            android:layout_marginTop="8dp" />
+        <!-- Button: Adjust Comparison Settings -->
+        <Button
+            android:id="@+id/adjust_comparison_btn"
             android:layout_width="match_parent"
-            android:layout_height="81dp"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:text="Adjust Comparison Settings"
+            android:padding="12dp"
+            android:background="@android:color/darker_gray"
+            android:textColor="@android:color/white"
+            android:textAlignment="viewStart"
+            android:layout_marginTop="8dp" />
 
-            <Button
-                android:id="@+id/adjustsettings_btn"
-                android:layout_width="334dp"
-                android:layout_height="74dp"
-                android:text="Adjust Comparison Settings"
-                android:textAlignment="center" />
-        </LinearLayout>
-
-        <LinearLayout
+        <!-- Button: Compare Job Offers -->
+        <Button
+            android:id="@+id/compare_job_btn"
             android:layout_width="match_parent"
-            android:layout_height="69dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/comparejoboffer_btn"
-                android:layout_width="334dp"
-                android:layout_height="74dp"
-                android:enabled="true"
-                android:text="Compare Job Offer"
-                android:textAlignment="center" />
-        </LinearLayout>
+            android:layout_height="wrap_content"
+            android:text="Compare Job Offers"
+            android:padding="12dp"
+            android:background="@android:color/darker_gray"
+            android:textColor="@android:color/white"
+            android:textAlignment="viewStart"
+            android:layout_marginTop="8dp"
+            android:enabled="false" /> <!-- Disabled initially if no jobs exist -->
 
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

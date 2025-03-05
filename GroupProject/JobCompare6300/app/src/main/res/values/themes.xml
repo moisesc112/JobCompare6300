@@ -1,9 +1,21 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.JobCompare6300" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+        <!-- Override Material 3 button colors -->
+        <item name="colorPrimary">#616161</item>  <!-- Dark Gray -->
+        <item name="colorPrimaryContainer">#424242</item>  <!-- Even Darker Gray -->
+        <item name="colorOnPrimary">#FFFFFF</item>  <!-- Text color on buttons -->
+
+        <!-- Background Tint for Buttons -->
+        <item name="android:buttonStyle">@style/CustomButton</item>
     </style>
 
     <style name="Theme.JobCompare6300" parent="Base.Theme.JobCompare6300" />
+
+    <!-- Custom Button Style -->
+    <style name="CustomButton" parent="Widget.Material3.Button">
+        <item name="android:backgroundTint">#616161</item> <!-- Dark Gray Button -->
+        <item name="android:textColor">#FFFFFF</item>  <!-- White Text -->
+    </style>
 </resources>
