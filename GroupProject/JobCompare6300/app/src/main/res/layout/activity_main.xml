@@ -72,7 +72,7 @@
             android:textColor="@android:color/white"
             android:textAlignment="viewStart"
             android:layout_marginTop="8dp"
-            android:enabled="false" /> <!-- Disabled initially if no jobs exist -->
+            android:enabled="true" /> <!-- Disabled initially if no jobs exist -->
 
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
