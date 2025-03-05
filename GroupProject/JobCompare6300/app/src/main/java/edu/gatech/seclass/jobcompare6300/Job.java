@@ -1,5 +1,7 @@
 package edu.gatech.seclass.jobcompare6300;
 
+import java.util.Objects;
+
 public class Job {
 
     public Job() {
@@ -121,5 +123,29 @@ public class Job {
 
     public void setAdoptionAssistance(float adoptionAssistance) {
         this.adoptionAssistance = adoptionAssistance;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        Job job = (Job) o;
+        return costOfLivingIndex == job.costOfLivingIndex &&
+                currentJob == job.currentJob &&
+                Float.compare(job.salary, salary) == 0 &&
+                Float.compare(job.bonus, bonus) == 0 &&
+                Float.compare(job.tuitionReimbursement, tuitionReimbursement) == 0 &&
+                Float.compare(job.healthInsurance, healthInsurance) == 0 &&
+                Float.compare(job.employeeDiscount, employeeDiscount) == 0 &&
+                Float.compare(job.adoptionAssistance, adoptionAssistance) == 0 &&
+                Objects.equals(title, job.title) &&
+                Objects.equals(company, job.company) &&
+                Objects.equals(city, job.city) &&
+                Objects.equals(state, job.state);
     }
 }

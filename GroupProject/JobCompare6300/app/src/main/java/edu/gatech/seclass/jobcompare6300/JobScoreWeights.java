@@ -1,5 +1,6 @@
 package edu.gatech.seclass.jobcompare6300;
 
+import java.util.Objects;
 import java.util.UUID;
 public class JobScoreWeights {
     private int salaryWeight;
@@ -75,5 +76,25 @@ public class JobScoreWeights {
 
     public void setAdoptionWeight(int adoptionWeight) {
         this.adoptionWeight = adoptionWeight;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        JobScoreWeights weights = (JobScoreWeights) o;
+
+        return salaryWeight == weights.salaryWeight &&
+                bonusWeight == weights.bonusWeight &&
+                tuitionWeight == weights.tuitionWeight &&
+                healthInsuranceWeight == weights.healthInsuranceWeight &&
+                employeeDiscountWeight == weights.employeeDiscountWeight &&
+                adoptionWeight == weights.adoptionWeight &&
+                Objects.equals(id, weights.id);
     }
 }
