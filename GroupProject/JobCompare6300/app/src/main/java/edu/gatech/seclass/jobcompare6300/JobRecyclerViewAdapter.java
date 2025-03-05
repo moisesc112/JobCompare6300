@@ -14,6 +14,7 @@ import java.util.List;
 public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerViewAdapter.JobViewHolder> {
     private List<Job> jobList;
     private OnJobSelectedListener onJobSelectedListener;
+    private boolean areCheckBoxesDisabled = false; // flag to disable checkboxes
 
     public JobRecyclerViewAdapter(List<Job> jobList, OnJobSelectedListener listener) {
         this.jobList = jobList;
@@ -39,9 +40,12 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
         holder.jobCompany.setText(job.getCompany());
 
         holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            onJobSelectedListener.onJobSelected(job, isChecked);
+            if (!areCheckBoxesDisabled) {
+                onJobSelectedListener.onJobSelected(job, isChecked);
+            } else {
+                buttonView.setChecked(false); // Prevent selection if disabled
+            }
         });
-
 
     }
 
@@ -62,6 +66,15 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
             checkBox = itemView.findViewById(R.id.checkBox);
         }
 
+    }
+
+    // Method to disable checkboxes when two jobs are selected
+    public void disableCheckBoxes() {
+        areCheckBoxesDisabled = true;
+    }
+
+    public void enableCheckBoxes() {
+        areCheckBoxesDisabled = false;
     }
 
 }
