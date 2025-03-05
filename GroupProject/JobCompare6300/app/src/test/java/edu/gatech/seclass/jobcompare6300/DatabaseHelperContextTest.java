@@ -37,13 +37,15 @@ public class DatabaseHelperContextTest {
         context = RuntimeEnvironment.getApplication();
 
         // Delete the database to clear any cached data
-        context.deleteDatabase("job_database");
+        context.deleteDatabase(DATABASE_NAME);
 
         Intent intent = new Intent(context, ComparisonSettings.class);
         activity = Robolectric.buildActivity(ComparisonSettings.class, intent).create().get();
         rva.setActivity(activity);
 
         jobDatabaseHelper = new JobDatabaseHelper(context);
+
+        db = jobDatabaseHelper.getWritableDatabase();
     }
 
     @After
