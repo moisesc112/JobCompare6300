@@ -37,10 +37,6 @@
             android:name=".CompareJobOffer"
             android:exported="true">
         </activity>
-        <activity
-            android:name=".CompareTable"
-            android:exported="true">
-        </activity>
     </application>
 
 </manifest>
