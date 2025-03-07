@@ -17,9 +17,13 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.LooperMode;
+import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowToast;
 
 import java.io.File;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 @RunWith(RobolectricTestRunner.class)
 @LooperMode(LooperMode.Mode.PAUSED)
@@ -139,4 +143,69 @@ public class DatabaseHelperContextTest {
         assertTrue(job1.equals(addedJob));
         assertTrue(weights.equals(retrievedWeights));
     }
+
+    @Test
+    public void testCurrentJobOfferStored() throws InterruptedException {
+        ShadowToast.reset();
+        CountDownLatch latch = new CountDownLatch(1);
+
+        Context context = RuntimeEnvironment.getApplication();
+        Intent intent = new Intent(context, CurrentJobDetails.class);
+        ActivityController<CurrentJobDetails> controller = Robolectric.buildActivity(CurrentJobDetails.class, intent).create().start().resume().visible();
+        CurrentJobDetails CurrentJobDetailsActivity = controller.get();
+        rva.setActivity(CurrentJobDetailsActivity);
+
+        String jobTitle = "Software Engineer";
+        String company = "Google";
+        String city = "Atlanta";
+        String state = "GA";
+        String costOfLiving = "9";
+        String salary = "100000";
+        String bonus = "10000";
+        String tuition = "5000";
+        String health = "1000";
+        String epsd = "500";
+        String adoption = "2000";
+
+        Job job1 = new Job();
+        job1.setJobTitle(jobTitle);
+        job1.setCompany(company);
+        job1.setCity(city);
+        job1.setState(state);
+        job1.setCostOfLivingIndex(Integer.parseInt(costOfLiving));
+        job1.setSalary(Float.parseFloat(salary));
+        job1.setBonus(Float.parseFloat(bonus));
+        job1.setTuitionReimbursement(Float.parseFloat(tuition));
+        job1.setHealthInsurance(Float.parseFloat(health));
+        job1.setEmployeeDiscount(Float.parseFloat(epsd));
+        job1.setAdoptionAssistance(Float.parseFloat(adoption));
+        job1.setCurrentJob(1);
+
+        rva.replaceText(R.id.curJobTitleInput, jobTitle);
+        rva.replaceText(R.id.curCompanyInput, company);
+        rva.replaceText(R.id.curCityInput, city);
+        rva.replaceText(R.id.curStateInput, state);
+        rva.replaceText(R.id.curCostOfLivingInput, costOfLiving);
+        rva.replaceText(R.id.curSalaryInput, salary);
+        rva.replaceText(R.id.curBonusInput, bonus);
+        rva.replaceText(R.id.curTuitionInput, tuition);
+        rva.replaceText(R.id.curHealthInput, health);
+        rva.replaceText(R.id.curEpsdInput, epsd);
+        rva.replaceText(R.id.curAdoptionInput, adoption);
+
+        rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        ShadowLooper.idleMainLooper();
+        latch.await(5, TimeUnit.SECONDS);
+
+        List<Job> jobList = jobDatabaseHelper.getAllJobs();
+        assertEquals(1, jobList.size());
+        assertTrue(job1.equals(jobList.get(0)));
+
+
+        // destroy activity and then check it again
+        controller.pause().stop().destroy();
+    }
+
+    
 }

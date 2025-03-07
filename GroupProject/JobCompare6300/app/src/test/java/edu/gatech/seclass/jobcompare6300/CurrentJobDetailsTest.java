@@ -1,44 +1,83 @@
 package edu.gatech.seclass.jobcompare6300;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 import android.content.Context;
 import android.content.Intent;
+import android.database.sqlite.SQLiteDatabase;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.shadows.ShadowLooper;
+import org.robolectric.shadows.ShadowToast;
+
+import java.io.File;
+import java.util.List;
 
 @RunWith(RobolectricTestRunner.class)
 public class CurrentJobDetailsTest {
     private CurrentJobDetails activity;
     private RobolectricViewAssertions rva = new RobolectricViewAssertions();
+    private Context context;
+    private JobDatabaseHelper jobDatabaseHelper;
+    private static final String DATABASE_NAME = "job_database";
+    private SQLiteDatabase db;
 
     @Before
     public void setUp() {
-        Context context = RuntimeEnvironment.getApplication();
+        context = RuntimeEnvironment.getApplication();
+
+        // Delete the database to clear any cached data
+        context.deleteDatabase(DATABASE_NAME);
 
         Intent intent = new Intent(context, CurrentJobDetails.class);
         activity = Robolectric.buildActivity(CurrentJobDetails.class, intent).create().get();
         rva.setActivity(activity);
+
+        jobDatabaseHelper = new JobDatabaseHelper(context);
+        db = jobDatabaseHelper.getWritableDatabase();
+    }
+
+    @After
+    public void tearDown() {
+
+        db.delete("jobs", null, null);
+        db.close();
+        jobDatabaseHelper.close();
+
+        Context context = RuntimeEnvironment.getApplication();
+        File dbFile = context.getDatabasePath(DATABASE_NAME);
+        if (dbFile.exists()) {
+            dbFile.delete();
+        }
     }
 
     @Test
     public void testCurrentJobOfferInvalidInputs() {
+        ShadowToast.reset();
+
         rva.replaceText(R.id.curJobTitleInput, "2323");
         rva.replaceText(R.id.curCompanyInput, "2323");
         rva.replaceText(R.id.curCityInput, "2323");
         rva.replaceText(R.id.curStateInput, "2323");
-        rva.replaceText(R.id.curCostOfLivingInput, "hi there");
-        rva.replaceText(R.id.curSalaryInput, "hi there");
-        rva.replaceText(R.id.curBonusInput, "hi there");
-        rva.replaceText(R.id.curTuitionInput, "hi there");
-        rva.replaceText(R.id.curHealthInput, "hi there");
-        rva.replaceText(R.id.curEpsdInput, "hi there");
-        rva.replaceText(R.id.curAdoptionInput, "hi there");
+        rva.replaceText(R.id.curCostOfLivingInput, "0");
+        rva.replaceText(R.id.curSalaryInput, "0");
+        rva.replaceText(R.id.curBonusInput, "0");
+        rva.replaceText(R.id.curTuitionInput, "0");
+        rva.replaceText(R.id.curHealthInput, "0");
+        rva.replaceText(R.id.curEpsdInput, "0");
+        rva.replaceText(R.id.curAdoptionInput, "0");
 
         rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        ShadowLooper.idleMainLooper();
 
         rva.assertTextViewError(R.id.curJobTitleInput,"Job Title is missing or has wrong text");
         rva.assertTextViewError(R.id.curCompanyInput,"Company is missing or has wrong text");
@@ -55,11 +94,13 @@ public class CurrentJobDetailsTest {
 
     @Test
     public void testCurrentJobOfferValidInputs() {
+        ShadowToast.reset();
+
         String jobTitle = "Software Engineer";
         String company = "Google";
         String city = "Atlanta";
         String state = "GA";
-        String costOfLiving = "100";
+        String costOfLiving = "9";
         String salary = "100000";
         String bonus = "10000";
         String tuition = "5000";
@@ -80,6 +121,8 @@ public class CurrentJobDetailsTest {
         rva.replaceText(R.id.curAdoptionInput, adoption);
 
         rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        ShadowLooper.idleMainLooper();
 
         rva.assertTextViewText(R.id.curJobTitleInput, jobTitle);
         rva.assertTextViewText(R.id.curCompanyInput, company);

@@ -42,7 +42,7 @@ public class CurrentJobDetails extends AppCompatActivity {
         setContentView(R.layout.current_job_details);
         job = new Job();
         // This singleton is used to access the database, so this should give us access to all jobs saved
-        jobDatabaseHelper = JobDatabaseHelper.getInstance(this);
+        jobDatabaseHelper = new JobDatabaseHelper(this);
 
         // Initialize EditText variables by finding their IDs
         curJobTitleInput = findViewById(R.id.curJobTitleInput);
@@ -65,19 +65,19 @@ public class CurrentJobDetails extends AppCompatActivity {
 
         if (jobDatabaseHelper.getAllJobs().size() > 0) {
 
-            for (Job job : jobDatabaseHelper.getAllJobs()) {
-                if (job.getCurrentJob() == 1) {
-                    curJobTitleInput.setText(job.getJobTitle());
-                    curCompanyInput.setText(job.getCompany());
-                    curCityInput.setText(job.getCity());
-                    curStateInput.setText(job.getState());
-                    curCostOfLivingInput.setText(String.valueOf(job.getCostOfLivingIndex()));
-                    curSalaryInput.setText(String.valueOf(job.getSalary()));
-                    curBonusInput.setText(String.valueOf(job.getBonus()));
-                    curTuitionInput.setText(String.valueOf(job.getTuitionReimbursement()));
-                    curHealthInsuranceInput.setText(String.valueOf(job.getHealthInsurance()));
-                    curEmpDiscountInput.setText(String.valueOf(job.getEmployeeDiscount()));
-                    curAdoptionInput.setText(String.valueOf(job.getAdoptionAssistance()));
+            for (Job j : jobDatabaseHelper.getAllJobs()) {
+                if (j.getCurrentJob() == 1) {
+                    curJobTitleInput.setText(j.getJobTitle());
+                    curCompanyInput.setText(j.getCompany());
+                    curCityInput.setText(j.getCity());
+                    curStateInput.setText(j.getState());
+                    curCostOfLivingInput.setText(String.valueOf(j.getCostOfLivingIndex()));
+                    curSalaryInput.setText(String.valueOf(j.getSalary()));
+                    curBonusInput.setText(String.valueOf(j.getBonus()));
+                    curTuitionInput.setText(String.valueOf(j.getTuitionReimbursement()));
+                    curHealthInsuranceInput.setText(String.valueOf(j.getHealthInsurance()));
+                    curEmpDiscountInput.setText(String.valueOf(j.getEmployeeDiscount()));
+                    curAdoptionInput.setText(String.valueOf(j.getAdoptionAssistance()));
                 }
             }
         }
@@ -98,14 +98,20 @@ public class CurrentJobDetails extends AppCompatActivity {
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(curAdoptionInput.getText()).toString()));
                 job.setCurrentJob(1);
 
-                long jobId = jobDatabaseHelper.addJob(job);
+                if (!notTheSameJob(job)) {
+                    long jobId = jobDatabaseHelper.addJob(job);
 
-                if (jobId != -1) {
-                    Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                    runOnUiThread(() -> {
+                        if (jobId != -1) {
+                            Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
-
+                else {
+                    Toast.makeText(CurrentJobDetails.this, "This is the same current job", Toast.LENGTH_SHORT).show();
+                }
             }
 
         });
@@ -190,5 +196,15 @@ public class CurrentJobDetails extends AppCompatActivity {
             return false;
         }
         return text.matches("[0-9]+");
+    }
+
+    private boolean notTheSameJob(Job job) {
+        boolean notTheSame = false;
+        for (Job j : jobDatabaseHelper.getAllJobs()) {
+            if (job.equals(j)) {
+                notTheSame = true;
+            }
+        }
+        return notTheSame;
     }
 }
