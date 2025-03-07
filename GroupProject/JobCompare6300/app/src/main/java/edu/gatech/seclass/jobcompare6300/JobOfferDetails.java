@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.List;
 import java.util.Objects;
 
 public class JobOfferDetails extends AppCompatActivity {
@@ -35,6 +36,7 @@ public class JobOfferDetails extends AppCompatActivity {
     private Job job = new Job();
 
     private JobDatabaseHelper jobDatabaseHelper;
+    private List<Job> jobList;
 
     public JobDatabaseHelper getJobDatabaseHelper() {
         return jobDatabaseHelper;
@@ -107,12 +109,28 @@ public class JobOfferDetails extends AppCompatActivity {
             Intent intent = new Intent(JobOfferDetails.this, JobsAppMainMenu.class);
             startActivity(intent);
         });
-
+        jobDatabaseHelper = new JobDatabaseHelper(this);
+        jobList = jobDatabaseHelper.getAllJobs();
         Button compareButton = findViewById(R.id.compareofferbtn);
+        compareButton.setEnabled(!(jobList.size() <2));
         compareButton.setOnClickListener(v -> {
             Intent intent = new Intent(JobOfferDetails.this, CompareJobOffer.class);
             startActivity(intent);
 
+        });
+        Button addAnotherOfferButton = findViewById(R.id.addanoterofferbtn);
+        addAnotherOfferButton.setOnClickListener(v -> {
+            textInputJobTitle.setText(" ");
+            textInputCompany.setText(" ");
+            textInputCity.setText(" ");
+            textInputState.setText(" ");
+            textInputCostOfLiving.setText(" ");
+            textInputSalary.setText(" ");
+            textInputBonus.setText(" ");
+            textInputTuition.setText(" ");
+            textInputHealthInsurance.setText(" ");
+            textInputEmpDiscount.setText(" ");
+            textInputAdoption.setText(" ");
         });
     }
 

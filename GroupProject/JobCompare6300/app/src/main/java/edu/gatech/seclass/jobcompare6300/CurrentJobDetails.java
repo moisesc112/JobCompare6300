@@ -102,6 +102,8 @@ public class CurrentJobDetails extends AppCompatActivity {
 
                 if (jobId != -1) {
                     Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
+                    startActivity(intent);
                 } else {
                     Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
                 }
