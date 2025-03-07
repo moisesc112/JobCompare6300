@@ -31,6 +31,8 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_HEALTH_INSURANCE = "health_insurance";
     private static final String COLUMN_EMPLOYEE_DISCOUNT = "employee_discount";
     private static final String COLUMN_ADOPTION_ASSISTANCE = "adoption_assistance";
+    private static final String COLUMN_CURRENT_JOB = "current_job";
+
     private static final String COLUMN_WEIGHT_ID = "weight_id";
     private static final String TABLE_WEIGHTS = "weights";
     private static final String COLUMN_SALARY_WEIGHT = "salary_weight";
@@ -56,7 +58,8 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
                     COLUMN_TUITION_REIMBURSEMENT + " REAL," +
                     COLUMN_HEALTH_INSURANCE + " REAL," +
                     COLUMN_EMPLOYEE_DISCOUNT + " REAL," +
-                    COLUMN_ADOPTION_ASSISTANCE + " REAL" +
+                    COLUMN_ADOPTION_ASSISTANCE + " REAL," +
+                    COLUMN_CURRENT_JOB + " INTEGER" +
                     ")";
 
     // SQL statement to create the weights table
@@ -73,15 +76,6 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
 
     public JobDatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
-    }
-
-    // This is a Singleton for the database, that way we can only have one instance of the database and maintain data consistency
-    public static synchronized JobDatabaseHelper getInstance(Context context) {
-        if (instance == null) {
-            // Use the application context
-            instance = new JobDatabaseHelper(context.getApplicationContext());
-        }
-        return instance;
     }
 
     @Override
@@ -130,6 +124,7 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
         values.put(COLUMN_HEALTH_INSURANCE, job.getHealthInsurance());
         values.put(COLUMN_EMPLOYEE_DISCOUNT, job.getEmployeeDiscount());
         values.put(COLUMN_ADOPTION_ASSISTANCE, job.getAdoptionAssistance());
+        values.put(COLUMN_CURRENT_JOB, job.getCurrentJob());
 
         // Insert the row and get the ID
         long id = db.insert(TABLE_JOBS, null, values);
@@ -151,6 +146,16 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
         long id = db.update(TABLE_WEIGHTS, values, COLUMN_WEIGHT_ID + " = ?", new String[]{weights.getId()});
         db.close();
         return id;
+    }
+
+    public void updateJob(Job job) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+
+        values.put(COLUMN_CURRENT_JOB, 0);
+
+        db.update(TABLE_JOBS, values, COLUMN_JOB_ID + " = ?", new String[]{String.valueOf(job.getId())});
+        db.close();
     }
 
     public JobScoreWeights getWeights() {
@@ -206,6 +211,7 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
                 int healthInsuranceIndex = cursor.getColumnIndex(COLUMN_HEALTH_INSURANCE);
                 int empDiscountIndex = cursor.getColumnIndex(COLUMN_EMPLOYEE_DISCOUNT);
                 int adoptionIndex = cursor.getColumnIndex(COLUMN_ADOPTION_ASSISTANCE);
+                int currentJobIndex = cursor.getColumnIndex(COLUMN_CURRENT_JOB);
 
                 if (jobId != -1) {
                     job.setId(cursor.getString(jobId));
@@ -242,6 +248,9 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
                 }
                 if (adoptionIndex != -1) {
                     job.setAdoptionAssistance(cursor.getFloat(adoptionIndex));
+                }
+                if (currentJobIndex != -1) {
+                    job.setCurrentJob(cursor.getInt(currentJobIndex));
                 }
 
                 jobList.add(job);

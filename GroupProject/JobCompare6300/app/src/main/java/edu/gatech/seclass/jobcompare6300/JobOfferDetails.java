@@ -87,15 +87,20 @@ public class JobOfferDetails extends AppCompatActivity {
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(textInputAdoption.getText()).toString()));
                 job.setCurrentJob(0);
 
-                long jobId = jobDatabaseHelper.addJob(job);
+                if (!theSameJob(job)) {
+                    long jobId = jobDatabaseHelper.addJob(job);
 
-                runOnUiThread(() -> {
-                    if (jobId != -1) {
-                        Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
-                    }
-                });
+                    runOnUiThread(() -> {
+                        if (jobId != -1) {
+                            Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+                else {
+                    Toast.makeText(JobOfferDetails.this, "This is the same job", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
@@ -206,5 +211,15 @@ public class JobOfferDetails extends AppCompatActivity {
             return false;
         }
         return text.matches("[0-9]+");
+    }
+
+    private boolean theSameJob(Job job) {
+        boolean theSame = false;
+        for (Job j : jobDatabaseHelper.getAllJobs()) {
+            if (job.equals(j)) {
+                theSame = true;
+            }
+        }
+        return theSame;
     }
 }

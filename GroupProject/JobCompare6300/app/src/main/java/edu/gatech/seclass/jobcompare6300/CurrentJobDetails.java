@@ -12,6 +12,8 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class CurrentJobDetails extends AppCompatActivity {
 
@@ -42,7 +44,7 @@ public class CurrentJobDetails extends AppCompatActivity {
         setContentView(R.layout.current_job_details);
         job = new Job();
         // This singleton is used to access the database, so this should give us access to all jobs saved
-        jobDatabaseHelper = JobDatabaseHelper.getInstance(this);
+        jobDatabaseHelper = new JobDatabaseHelper(this);
 
         // Initialize EditText variables by finding their IDs
         curJobTitleInput = findViewById(R.id.curJobTitleInput);
@@ -61,28 +63,27 @@ public class CurrentJobDetails extends AppCompatActivity {
         // Initialize Button variables by finding their IDs
         btnSave = findViewById(R.id.savebutton);
         btnCancel = findViewById(R.id.cancelbutton);
-        Button btnNavToMain = (Button) findViewById(R.id.savebutton);
 
         if (jobDatabaseHelper.getAllJobs().size() > 0) {
 
-            for (Job job : jobDatabaseHelper.getAllJobs()) {
-                if (job.getCurrentJob() == 1) {
-                    curJobTitleInput.setText(job.getJobTitle());
-                    curCompanyInput.setText(job.getCompany());
-                    curCityInput.setText(job.getCity());
-                    curStateInput.setText(job.getState());
-                    curCostOfLivingInput.setText(String.valueOf(job.getCostOfLivingIndex()));
-                    curSalaryInput.setText(String.valueOf(job.getSalary()));
-                    curBonusInput.setText(String.valueOf(job.getBonus()));
-                    curTuitionInput.setText(String.valueOf(job.getTuitionReimbursement()));
-                    curHealthInsuranceInput.setText(String.valueOf(job.getHealthInsurance()));
-                    curEmpDiscountInput.setText(String.valueOf(job.getEmployeeDiscount()));
-                    curAdoptionInput.setText(String.valueOf(job.getAdoptionAssistance()));
+            for (Job j : jobDatabaseHelper.getAllJobs()) {
+                if (j.getCurrentJob() == 1) {
+                    curJobTitleInput.setText(j.getJobTitle());
+                    curCompanyInput.setText(j.getCompany());
+                    curCityInput.setText(j.getCity());
+                    curStateInput.setText(j.getState());
+                    curCostOfLivingInput.setText(String.valueOf(j.getCostOfLivingIndex()));
+                    curSalaryInput.setText(String.valueOf(j.getSalary()));
+                    curBonusInput.setText(String.valueOf(j.getBonus()));
+                    curTuitionInput.setText(String.valueOf(j.getTuitionReimbursement()));
+                    curHealthInsuranceInput.setText(String.valueOf(j.getHealthInsurance()));
+                    curEmpDiscountInput.setText(String.valueOf(j.getEmployeeDiscount()));
+                    curAdoptionInput.setText(String.valueOf(j.getAdoptionAssistance()));
                 }
             }
         }
 
-        btnNavToMain.setOnClickListener(v -> {
+        btnSave.setOnClickListener(v -> {
 
             if (validateInputs()) {
                 job.setJobTitle(Objects.requireNonNull(curJobTitleInput.getText()).toString());
@@ -98,19 +99,24 @@ public class CurrentJobDetails extends AppCompatActivity {
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(curAdoptionInput.getText()).toString()));
                 job.setCurrentJob(1);
 
-                long jobId = jobDatabaseHelper.addJob(job);
-
-                if (jobId != -1) {
-                    Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                if (!theSameJob(job)) {
+                    updateCurrentJobIfThere();
+                    long jobId = jobDatabaseHelper.addJob(job);
+                    runOnUiThread(() -> {
+                        if (jobId != -1) {
+                            Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
-
+                else {
+                    Toast.makeText(CurrentJobDetails.this, "This is the same current job", Toast.LENGTH_SHORT).show();
+                }
             }
 
         });
+
         Button btnNavToCancelMain = (Button) findViewById(R.id.cancelbutton);
         btnNavToCancelMain.setOnClickListener(v -> {
             Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
@@ -188,9 +194,28 @@ public class CurrentJobDetails extends AppCompatActivity {
 
     private boolean numbersOnly(String text) {
 
-        if (Integer.parseInt(text) <= 0) {
+        if (Float.parseFloat(text) <= 0) {
             return false;
         }
-        return text.matches("[0-9]+");
+        return text.matches("^([0-9]+([.][0-9]*)?|[.][0-9]+)$");
+    }
+
+    private boolean theSameJob(Job job) {
+        boolean theSame = false;
+        for (Job j : jobDatabaseHelper.getAllJobs()) {
+            if (job.equals(j)) {
+                theSame = true;
+            }
+        }
+        return theSame;
+    }
+
+    private void updateCurrentJobIfThere() {
+        for (Job j : jobDatabaseHelper.getAllJobs()) {
+            if (j.getCurrentJob() == 1) {
+                j.setCurrentJob(0);
+                jobDatabaseHelper.updateJob(j);
+            }
+        }
     }
 }
