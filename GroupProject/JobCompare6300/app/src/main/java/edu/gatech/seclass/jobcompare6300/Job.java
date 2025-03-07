@@ -14,12 +14,16 @@ public class Job {
     private String id;
     private int costOfLivingIndex;
     private float salary;
+    private float adjustedSalary = (salary * 100.0f) / (float) costOfLivingIndex;
     private float bonus;
+    private float adjustedBonus = (bonus * 100.0f) / (float) costOfLivingIndex;
     private float tuitionReimbursement;
     private float healthInsurance;
     private float employeeDiscount;
     private float adoptionAssistance;
     private int currentJob;
+
+    // add method to compute job score using comparison settings
 
     public void setCurrentJob(int currentJob) {
         this.currentJob = currentJob;
@@ -84,6 +88,9 @@ public class Job {
     public void setSalary(float salary) {
         this.salary = salary;
     }
+    public float getAdjustedSalary() {
+        return adjustedSalary;
+    }
 
     public float getBonus() {
         return bonus;
@@ -91,6 +98,10 @@ public class Job {
 
     public void setBonus(float bonus) {
         this.bonus = bonus;
+    }
+
+    public float getAdjustedBonus() {
+        return adjustedBonus;
     }
 
     public float getTuitionReimbursement() {
@@ -123,6 +134,20 @@ public class Job {
 
     public void setAdoptionAssistance(float adoptionAssistance) {
         this.adoptionAssistance = adoptionAssistance;
+    }
+
+    public float computeJobScore(JobScoreWeights weights) {
+        float jobScore = 0;
+
+        // Compute the weighted sum of all factors
+        jobScore += (2.0f / 9.0f) * adjustedSalary;           // AYS
+        jobScore += (2.0f / 9.0f) * adjustedBonus;            // AYB
+        jobScore += (2.0f / 9.0f) * tuitionReimbursement;     // TR
+        jobScore += (1.0f / 9.0f) * healthInsurance;          // HI
+        jobScore += (1.0f / 9.0f) * employeeDiscount;         // EPSD
+        jobScore += (1.0f / 9.0f) * (adoptionAssistance / 5.0f); // CAA, assuming expressed as a lump sum available over 5 years
+
+        return jobScore;
     }
 
     @Override

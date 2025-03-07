@@ -78,15 +78,6 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
 
-    // This is a Singleton for the database, that way we can only have one instance of the database and maintain data consistency
-    public static synchronized JobDatabaseHelper getInstance(Context context) {
-        if (instance == null) {
-            // Use the application context
-            instance = new JobDatabaseHelper(context.getApplicationContext());
-        }
-        return instance;
-    }
-
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(CREATE_TABLE_JOBS);
@@ -155,6 +146,16 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
         long id = db.update(TABLE_WEIGHTS, values, COLUMN_WEIGHT_ID + " = ?", new String[]{weights.getId()});
         db.close();
         return id;
+    }
+
+    public void updateJob(Job job) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+
+        values.put(COLUMN_CURRENT_JOB, 0);
+
+        db.update(TABLE_JOBS, values, COLUMN_JOB_ID + " = ?", new String[]{String.valueOf(job.getId())});
+        db.close();
     }
 
     public JobScoreWeights getWeights() {

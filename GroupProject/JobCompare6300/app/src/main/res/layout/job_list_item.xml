@@ -29,7 +29,7 @@
             android:layout_width="217dp"
             android:layout_height="41dp"
             android:orientation="horizontal"
-            android:translationX="7dp"
+            android:translationX="20dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

@@ -61,7 +61,6 @@ public class CurrentJobDetails extends AppCompatActivity {
         // Initialize Button variables by finding their IDs
         btnSave = findViewById(R.id.savebutton);
         btnCancel = findViewById(R.id.cancelbutton);
-        Button btnNavToMain = (Button) findViewById(R.id.savebutton);
 
         if (jobDatabaseHelper.getAllJobs().size() > 0) {
 
@@ -82,7 +81,7 @@ public class CurrentJobDetails extends AppCompatActivity {
             }
         }
 
-        btnNavToMain.setOnClickListener(v -> {
+        btnSave.setOnClickListener(v -> {
 
             if (validateInputs()) {
                 job.setJobTitle(Objects.requireNonNull(curJobTitleInput.getText()).toString());
@@ -98,7 +97,7 @@ public class CurrentJobDetails extends AppCompatActivity {
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(curAdoptionInput.getText()).toString()));
                 job.setCurrentJob(1);
 
-                if (!notTheSameJob(job)) {
+                if (!theSameJob(job)) {
                     long jobId = jobDatabaseHelper.addJob(job);
 
                     runOnUiThread(() -> {
@@ -115,6 +114,7 @@ public class CurrentJobDetails extends AppCompatActivity {
             }
 
         });
+
         Button btnNavToCancelMain = (Button) findViewById(R.id.cancelbutton);
         btnNavToCancelMain.setOnClickListener(v -> {
             Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
@@ -198,13 +198,22 @@ public class CurrentJobDetails extends AppCompatActivity {
         return text.matches("[0-9]+");
     }
 
-    private boolean notTheSameJob(Job job) {
-        boolean notTheSame = false;
+    private boolean theSameJob(Job job) {
+        boolean theSame = false;
         for (Job j : jobDatabaseHelper.getAllJobs()) {
             if (job.equals(j)) {
-                notTheSame = true;
+                theSame = true;
             }
         }
-        return notTheSame;
+        return theSame;
+    }
+
+    private void makeNewCurrentJobIfThere() {
+        for (Job j : jobDatabaseHelper.getAllJobs()) {
+            if (j.getCurrentJob() == 1) {
+                j.setCurrentJob(0);
+                jobDatabaseHelper.updateJob(j);
+            }
+        }
     }
 }

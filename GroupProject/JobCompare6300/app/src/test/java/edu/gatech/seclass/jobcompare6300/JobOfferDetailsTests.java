@@ -173,20 +173,16 @@ public class JobOfferDetailsTests {
         ShadowLooper.idleMainLooper();
         latch.await(5, TimeUnit.SECONDS);
 
+        rva.assertTextViewText(R.id.jobTitleInput, " ");
+        rva.assertTextViewText(R.id.companyInput, " ");
+        rva.assertTextViewText(R.id.cityInput, " ");
+        rva.assertTextViewText(R.id.stateInput, " ");
+        rva.assertTextViewText(R.id.costOfLivingInput, " ");
+        rva.assertTextViewText(R.id.salaryInput, " ");
+        rva.assertTextViewText(R.id.bonusInput, " ");
+        rva.assertTextViewText(R.id.tuitionInput, " ");
+        rva.assertTextViewText(R.id.healthInput, " ");
+        rva.assertTextViewText(R.id.epsdInput, " ");
 
-        // will re-add this when add another job button gets implemented
-        /*
-        rva.assertTextViewText(R.id.jobTitleInput, "");
-        rva.assertTextViewText(R.id.companyInput, "");
-        rva.assertTextViewText(R.id.cityInput, "");
-        rva.assertTextViewText(R.id.stateInput, "");
-        rva.assertTextViewText(R.id.costOfLivingInput, "");
-        rva.assertTextViewText(R.id.salaryInput, "");
-        rva.assertTextViewText(R.id.bonusInput, "");
-        rva.assertTextViewText(R.id.tuitionInput, "");
-        rva.assertTextViewText(R.id.healthInput, "");
-        rva.assertTextViewText(R.id.epsdInput, "");
-
-         */
     }
 }

@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.List;
 import java.util.Objects;
 
 public class JobOfferDetails extends AppCompatActivity {
@@ -35,6 +36,7 @@ public class JobOfferDetails extends AppCompatActivity {
     private Job job = new Job();
 
     private JobDatabaseHelper jobDatabaseHelper;
+    private List<Job> jobList;
 
     public JobDatabaseHelper getJobDatabaseHelper() {
         return jobDatabaseHelper;
@@ -85,15 +87,20 @@ public class JobOfferDetails extends AppCompatActivity {
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(textInputAdoption.getText()).toString()));
                 job.setCurrentJob(0);
 
-                long jobId = jobDatabaseHelper.addJob(job);
+                if (!theSameJob(job)) {
+                    long jobId = jobDatabaseHelper.addJob(job);
 
-                runOnUiThread(() -> {
-                    if (jobId != -1) {
-                        Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
-                    }
-                });
+                    runOnUiThread(() -> {
+                        if (jobId != -1) {
+                            Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+                else {
+                    Toast.makeText(JobOfferDetails.this, "This is the same job", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
@@ -107,12 +114,28 @@ public class JobOfferDetails extends AppCompatActivity {
             Intent intent = new Intent(JobOfferDetails.this, JobsAppMainMenu.class);
             startActivity(intent);
         });
-
+        jobDatabaseHelper = new JobDatabaseHelper(this);
+        jobList = jobDatabaseHelper.getAllJobs();
         Button compareButton = findViewById(R.id.compareofferbtn);
+        compareButton.setEnabled(!(jobList.size() <2));
         compareButton.setOnClickListener(v -> {
             Intent intent = new Intent(JobOfferDetails.this, CompareJobOffer.class);
             startActivity(intent);
 
+        });
+        Button addAnotherOfferButton = findViewById(R.id.addanoterofferbtn);
+        addAnotherOfferButton.setOnClickListener(v -> {
+            textInputJobTitle.setText(" ");
+            textInputCompany.setText(" ");
+            textInputCity.setText(" ");
+            textInputState.setText(" ");
+            textInputCostOfLiving.setText(" ");
+            textInputSalary.setText(" ");
+            textInputBonus.setText(" ");
+            textInputTuition.setText(" ");
+            textInputHealthInsurance.setText(" ");
+            textInputEmpDiscount.setText(" ");
+            textInputAdoption.setText(" ");
         });
     }
 
@@ -188,5 +211,15 @@ public class JobOfferDetails extends AppCompatActivity {
             return false;
         }
         return text.matches("[0-9]+");
+    }
+
+    private boolean theSameJob(Job job) {
+        boolean theSame = false;
+        for (Job j : jobDatabaseHelper.getAllJobs()) {
+            if (job.equals(j)) {
+                theSame = true;
+            }
+        }
+        return theSame;
     }
 }
