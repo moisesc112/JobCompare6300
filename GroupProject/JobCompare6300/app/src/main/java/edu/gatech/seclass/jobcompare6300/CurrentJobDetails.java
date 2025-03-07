@@ -12,6 +12,8 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class CurrentJobDetails extends AppCompatActivity {
 
@@ -98,8 +100,8 @@ public class CurrentJobDetails extends AppCompatActivity {
                 job.setCurrentJob(1);
 
                 if (!theSameJob(job)) {
+                    updateCurrentJobIfThere();
                     long jobId = jobDatabaseHelper.addJob(job);
-
                     runOnUiThread(() -> {
                         if (jobId != -1) {
                             Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
@@ -192,10 +194,10 @@ public class CurrentJobDetails extends AppCompatActivity {
 
     private boolean numbersOnly(String text) {
 
-        if (Integer.parseInt(text) <= 0) {
+        if (Float.parseFloat(text) <= 0) {
             return false;
         }
-        return text.matches("[0-9]+");
+        return text.matches("^([0-9]+([.][0-9]*)?|[.][0-9]+)$");
     }
 
     private boolean theSameJob(Job job) {
@@ -208,7 +210,7 @@ public class CurrentJobDetails extends AppCompatActivity {
         return theSame;
     }
 
-    private void makeNewCurrentJobIfThere() {
+    private void updateCurrentJobIfThere() {
         for (Job j : jobDatabaseHelper.getAllJobs()) {
             if (j.getCurrentJob() == 1) {
                 j.setCurrentJob(0);
