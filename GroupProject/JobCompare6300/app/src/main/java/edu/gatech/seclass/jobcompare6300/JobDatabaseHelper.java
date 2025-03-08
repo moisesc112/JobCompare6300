@@ -148,14 +148,27 @@ public class JobDatabaseHelper extends SQLiteOpenHelper {
         return id;
     }
 
-    public void updateJob(Job job) {
+    public long updateJob(Job job) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
 
-        values.put(COLUMN_CURRENT_JOB, 0);
+        values.put(COLUMN_CURRENT_JOB, 1);
+        values.put(COLUMN_JOB_TITLE, job.getJobTitle());
+        values.put(COLUMN_COMPANY, job.getCompany());
+        values.put(COLUMN_CITY, job.getCity());
+        values.put(COLUMN_STATE, job.getState());
+        values.put(COLUMN_COST_OF_LIVING_INDEX, job.getCostOfLivingIndex());
+        values.put(COLUMN_SALARY, job.getSalary());
+        values.put(COLUMN_BONUS, job.getBonus());
+        values.put(COLUMN_TUITION_REIMBURSEMENT, job.getTuitionReimbursement());
+        values.put(COLUMN_HEALTH_INSURANCE, job.getHealthInsurance());
+        values.put(COLUMN_EMPLOYEE_DISCOUNT, job.getEmployeeDiscount());
+        values.put(COLUMN_ADOPTION_ASSISTANCE, job.getAdoptionAssistance());
+        values.put(COLUMN_CURRENT_JOB, job.getCurrentJob());
 
-        db.update(TABLE_JOBS, values, COLUMN_JOB_ID + " = ?", new String[]{String.valueOf(job.getId())});
+        long id = db.update(TABLE_JOBS, values, COLUMN_JOB_ID + " = ?", new String[]{String.valueOf(job.getId())});
         db.close();
+        return id;
     }
 
     public JobScoreWeights getWeights() {

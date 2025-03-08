@@ -8,8 +8,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.database.sqlite.SQLiteDatabase;
 
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -35,6 +39,10 @@ public class DatabaseHelperContextTest {
     private SQLiteDatabase db;
     private RobolectricViewAssertions rva = new RobolectricViewAssertions();
     private Context context;
+
+    @Rule
+    public ActivityScenarioRule<CompareJobOffer> activityRule =
+            new ActivityScenarioRule<>(CompareJobOffer.class);
 
     @Before
     public void setUp() {
@@ -72,7 +80,6 @@ public class DatabaseHelperContextTest {
         ActivityController<JobOfferDetails> controller = Robolectric.buildActivity(JobOfferDetails.class, intent).create().start().resume().visible();
         JobOfferDetails jobOfferDetailsActivity = controller.get();
         rva.setActivity(jobOfferDetailsActivity);
-
 
         Job job1 = new Job();
         job1.setJobTitle("Software Engineer");
@@ -202,10 +209,189 @@ public class DatabaseHelperContextTest {
         assertEquals(1, jobList.size());
         assertTrue(job1.equals(jobList.get(0)));
 
-
-        // destroy activity and then check it again
+        // destroy activity
         controller.pause().stop().destroy();
     }
 
-    
+    @Test
+    public void testUpdateCurrentJob() throws InterruptedException {
+
+        ShadowToast.reset();
+
+        CountDownLatch latch = new CountDownLatch(1);
+
+        Job job1 = new Job();
+        job1.setJobTitle("Software Engineer");
+        job1.setCompany("Google");
+        job1.setCity("Mountain View");
+        job1.setState("CA");
+        job1.setCostOfLivingIndex(9);
+        job1.setSalary(150000.0f);
+        job1.setBonus(20000.0f);
+        job1.setTuitionReimbursement(5000.0f);
+        job1.setHealthInsurance(1000.0f);
+        job1.setEmployeeDiscount(500.0f);
+        job1.setAdoptionAssistance(2000.0f);
+        job1.setCurrentJob(1);
+
+        // pre-load a current job
+        jobDatabaseHelper.addJob(job1);
+
+        ShadowLooper.idleMainLooper();
+
+        // reset the activity
+        Context context = RuntimeEnvironment.getApplication();
+        Intent intent = new Intent(context, CurrentJobDetails.class);
+        ActivityController<CurrentJobDetails> controller = Robolectric.buildActivity(CurrentJobDetails.class, intent).create().start().resume().visible();
+        CurrentJobDetails CurrentJobDetailsActivity = controller.get();
+        rva.setActivity(CurrentJobDetailsActivity);
+
+        ShadowLooper.idleMainLooper();
+        latch.await(5, TimeUnit.SECONDS);
+
+        rva.assertTextViewText(R.id.curJobTitleInput, job1.getJobTitle());
+        rva.assertTextViewText(R.id.curCompanyInput, job1.getCompany());
+        rva.assertTextViewText(R.id.curCityInput, job1.getCity());
+        rva.assertTextViewText(R.id.curStateInput, job1.getState());
+        rva.assertTextViewText(R.id.curCostOfLivingInput, String.valueOf(job1.getCostOfLivingIndex()));
+        rva.assertTextViewText(R.id.curSalaryInput, String.valueOf(job1.getSalary()));
+        rva.assertTextViewText(R.id.curBonusInput, String.valueOf(job1.getBonus()));
+        rva.assertTextViewText(R.id.curTuitionInput, String.valueOf(job1.getTuitionReimbursement()));
+        rva.assertTextViewText(R.id.curHealthInput, String.valueOf(job1.getHealthInsurance()));
+        rva.assertTextViewText(R.id.curEpsdInput, String.valueOf(job1.getEmployeeDiscount()));
+        rva.assertTextViewText(R.id.curAdoptionInput, String.valueOf(job1.getAdoptionAssistance()));
+
+        Job job2 = new Job();
+        job2.setJobTitle("Software Engineer");
+        job2.setCompany("Meta");
+        job2.setCity("Palo Alto");
+        job2.setState("CA");
+        job2.setCostOfLivingIndex(9);
+        job2.setSalary(100000.0f);
+        job2.setBonus(20000.0f);
+        job2.setTuitionReimbursement(5000.0f);
+        job2.setHealthInsurance(1000.0f);
+        job2.setEmployeeDiscount(500.0f);
+        job2.setAdoptionAssistance(2000.0f);
+        job1.setCurrentJob(1);
+
+        rva.replaceText(R.id.curJobTitleInput, "Software Engineer");
+        rva.replaceText(R.id.curCompanyInput, "Meta");
+        rva.replaceText(R.id.curCityInput, "Palo Alto");
+        rva.replaceText(R.id.curStateInput, "CA");
+        rva.replaceText(R.id.curCostOfLivingInput, "9");
+        rva.replaceText(R.id.curSalaryInput, "100000");
+        rva.replaceText(R.id.curBonusInput, "20000");
+        rva.replaceText(R.id.curTuitionInput, "5000");
+        rva.replaceText(R.id.curHealthInput, "1000");
+        rva.replaceText(R.id.curEpsdInput, "500");
+        rva.replaceText(R.id.curAdoptionInput, "2000");
+
+        rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        ShadowLooper.idleMainLooper();
+
+        List<Job> jobList = jobDatabaseHelper.getAllJobs();
+        assertEquals(1, jobList.size());
+        assertTrue(job2.equals(jobList.get(0)));
+
+        controller.pause().stop().destroy();
+    }
+
+    @Test
+    public void testDatabaseContext2() {
+        ShadowToast.reset();
+
+        // Test JobOfferDetails
+        Context context = RuntimeEnvironment.getApplication();
+        Intent intent = new Intent(context, JobOfferDetails.class);
+        ActivityController<JobOfferDetails> controller = Robolectric.buildActivity(JobOfferDetails.class, intent).create().start().resume().visible();
+        JobOfferDetails jobOfferDetailsActivity = controller.get();
+        rva.setActivity(jobOfferDetailsActivity);
+
+        Job job1 = new Job();
+        job1.setJobTitle("Software Engineer");
+        job1.setCompany("Google");
+        job1.setCity("Mountain View");
+        job1.setState("CA");
+        job1.setCostOfLivingIndex(9);
+        job1.setSalary(150000.0f);
+        job1.setBonus(20000.0f);
+        job1.setTuitionReimbursement(5000.0f);
+        job1.setHealthInsurance(1000.0f);
+        job1.setEmployeeDiscount(500.0f);
+        job1.setAdoptionAssistance(2000.0f);
+
+        Job job2 = new Job();
+        job2.setJobTitle("Software Engineer");
+        job2.setCompany("Meta");
+        job2.setCity("Palo Alto");
+        job2.setState("CA");
+        job2.setCostOfLivingIndex(9);
+        job2.setSalary(100000.0f);
+        job2.setBonus(20000.0f);
+        job2.setTuitionReimbursement(5000.0f);
+        job2.setHealthInsurance(1000.0f);
+        job2.setEmployeeDiscount(500.0f);
+        job2.setAdoptionAssistance(2000.0f);
+
+        rva.replaceText(R.id.jobTitleInput, "Software Engineer");
+        rva.replaceText(R.id.companyInput, "Google");
+        rva.replaceText(R.id.cityInput, "Mountain View");
+        rva.replaceText(R.id.stateInput, "CA");
+        rva.replaceText(R.id.costOfLivingInput, "150");
+        rva.replaceText(R.id.salaryInput, "150000");
+        rva.replaceText(R.id.bonusInput, "20000");
+        rva.replaceText(R.id.tuitionInput, "5000");
+        rva.replaceText(R.id.healthInput, "1000");
+        rva.replaceText(R.id.epsdInput, "500");
+        rva.replaceText(R.id.adoptionInput, "2000");
+
+        rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        ShadowLooper.idleMainLooper();
+
+        rva.replaceText(R.id.jobTitleInput, "Software Engineer");
+        rva.replaceText(R.id.companyInput, "Meta");
+        rva.replaceText(R.id.cityInput, "Palo Alto");
+        rva.replaceText(R.id.stateInput, "CA");
+        rva.replaceText(R.id.costOfLivingInput, "9");
+        rva.replaceText(R.id.salaryInput, "100000");
+        rva.replaceText(R.id.bonusInput, "20000");
+        rva.replaceText(R.id.tuitionInput, "5000");
+        rva.replaceText(R.id.healthInput, "1000");
+        rva.replaceText(R.id.epsdInput, "500");
+        rva.replaceText(R.id.adoptionInput, "2000");
+
+        rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
+
+        ShadowLooper.idleMainLooper();
+
+        // destroy activity
+        controller.pause().stop().destroy();
+
+        // Test CompareJobOffer
+        Intent compareIntent = new Intent(context, CompareJobOffer.class);
+        ActivityController<CompareJobOffer> compareController = Robolectric.buildActivity(CompareJobOffer.class, compareIntent).create().start().resume().visible();
+        CompareJobOffer compareJobActivity = compareController.get();
+        rva.setActivity(compareJobActivity);
+
+        activityRule.getScenario().onActivity(activity -> {
+
+            // Get the RecyclerView
+            RecyclerView recyclerView = activity.findViewById(R.id.recyclerViewJobs);
+
+            // Get the adapter
+            JobRecyclerViewAdapter adapter = (JobRecyclerViewAdapter) recyclerView.getAdapter();
+
+            // Assert that the adapter is not null
+            assertNotNull(adapter);
+
+            // Assert that the adapter has 2 items
+            assertEquals(2, adapter.getItemCount());
+        });
+
+        // destroy activity
+        compareController.pause().stop().destroy();
+    }
 }

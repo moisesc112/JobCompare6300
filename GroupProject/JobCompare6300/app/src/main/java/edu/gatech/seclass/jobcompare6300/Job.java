@@ -168,7 +168,6 @@ public class Job {
 
         Job job = (Job) o;
         return costOfLivingIndex == job.costOfLivingIndex &&
-                currentJob == job.currentJob &&
                 Float.compare(job.salary, salary) == 0 &&
                 Float.compare(job.bonus, bonus) == 0 &&
                 Float.compare(job.tuitionReimbursement, tuitionReimbursement) == 0 &&
