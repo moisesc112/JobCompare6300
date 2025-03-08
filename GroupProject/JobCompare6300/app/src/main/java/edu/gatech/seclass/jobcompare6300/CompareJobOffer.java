@@ -2,6 +2,7 @@ package edu.gatech.seclass.jobcompare6300;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -73,7 +74,7 @@ public class CompareJobOffer extends AppCompatActivity {
             jobRanking();
         }
 
-        jobRecyclerViewAdapter = new JobRecyclerViewAdapter(sortedList, new JobRecyclerViewAdapter.OnJobSelectedListener() {
+        jobRecyclerViewAdapter = new JobRecyclerViewAdapter(sortedList, jobScoreWeights, new JobRecyclerViewAdapter.OnJobSelectedListener() {
             @Override
             public void onJobSelected(Job job, boolean isSelected) {
                 if(isSelected) {
@@ -145,6 +146,7 @@ public class CompareJobOffer extends AppCompatActivity {
 
     private void updateComparisonTable(Job job1, Job job2) {
         // Fill in the Job1 details
+        jobScoreWeights = jobDatabaseHelper.getWeights();
         job1Title.setText(job1.getJobTitle());
         job1Company.setText(job1.getCompany());
         job1Salary.setText("$" + job1.getAdjustedSalary());
