@@ -317,6 +317,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Compare Offer"
+                android:enabled="false"
                 android:textAlignment="center"
                 tools:layout_editor_absoluteX="209dp"
                 tools:layout_editor_absoluteY="648dp" />
