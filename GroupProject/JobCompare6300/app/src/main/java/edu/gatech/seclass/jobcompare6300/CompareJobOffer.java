@@ -2,6 +2,7 @@ package edu.gatech.seclass.jobcompare6300;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -132,12 +133,17 @@ public class CompareJobOffer extends AppCompatActivity {
     }
 
     private void jobRanking() {
+        //jobScoreWeights = jobDatabaseHelper.getWeights();
         sortedList = new ArrayList<>(jobList);
         Collections.sort(sortedList, new Comparator<Job>() {
             @Override
             public int compare(Job job1, Job job2) {
+                Log.d("Job1", "Weights: " + jobDatabaseHelper.getWeights());
+                Log.d("Job2", "Salary: " + job2.getAdjustedSalary() + ", Cost of Living Index: " + job2.getCostOfLivingIndex());
                 float score1 = job1.computeJobScore(jobScoreWeights);
                 float score2 = job2.computeJobScore(jobScoreWeights);
+                Log.d("Score1", "Value: " + score1);
+                Log.d("Score2", "Value: " + score2);
                 return Float.compare(score2, score1);
             }
         });
@@ -153,6 +159,7 @@ public class CompareJobOffer extends AppCompatActivity {
         job1HI.setText("$" + job1.getHealthInsurance());
         job1EPSD.setText("$" + job1.getEmployeeDiscount());
         job1CAA.setText("$" + job1.getAdoptionAssistance());
+        Log.d("Job1", "SalaryWeight2: " + jobScoreWeights.getSalaryWeight());
         job1Score.setText(String.valueOf(job1.computeJobScore(jobScoreWeights)));
 
         // Fill in the Job2 details

@@ -1,5 +1,6 @@
 package edu.gatech.seclass.jobcompare6300;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,9 +13,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerViewAdapter.JobViewHolder> {
-    private List<Job> jobList;
+    public List<Job> jobList;
     private OnJobSelectedListener onJobSelectedListener;
     private boolean areCheckBoxesDisabled = false; // flag to disable checkboxes
+    private JobDatabaseHelper jobDatabaseHelper;
 
     public JobRecyclerViewAdapter(List<Job> jobList, OnJobSelectedListener listener) {
         this.jobList = jobList;
@@ -36,8 +38,16 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
     @Override
     public void onBindViewHolder(@NonNull JobViewHolder holder, int position){
         Job job = jobList.get(position);
-        holder.jobTitle.setText(job.getJobTitle());
+        if (job.getCurrentJob() != 1){
+            holder.jobTitle.setText(job.getJobTitle());
+            Log.d("CurrentJob", "Title: " + job.getCurrentJob());
+        }
+        else{
+            holder.jobTitle.setText("Current Job: " + job.getJobTitle());
+            Log.d("CurrentJob", "Title: " + job.getCurrentJob());
+        }
         holder.jobCompany.setText(job.getCompany());
+        //holder.jobScore.setText(String.format("%.2f", jobScoreValue));
 
         holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (!areCheckBoxesDisabled) {
@@ -57,12 +67,14 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
     public static class JobViewHolder extends RecyclerView.ViewHolder {
         TextView jobTitle;
         TextView jobCompany;
+        TextView jobScore;
         CheckBox checkBox;
 
         JobViewHolder(View itemView){
             super(itemView);
             jobTitle = itemView.findViewById(R.id.jobTitle);
             jobCompany = itemView.findViewById(R.id.jobCompany);
+            jobScore = itemView.findViewById(R.id.jobScore);
             checkBox = itemView.findViewById(R.id.checkBox);
         }
 
@@ -76,5 +88,4 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
     public void enableCheckBoxes() {
         areCheckBoxesDisabled = false;
     }
-
 }
