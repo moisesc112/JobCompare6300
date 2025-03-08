@@ -141,24 +141,10 @@ public class Job {
     }
 
     public float computeJobScore(JobScoreWeights weights) {
-        Log.d("ComputeJobScore", "Job: " + getJobTitle());
-        Log.d("ComputeJobScore", "Adjusted Salary: " + getAdjustedSalary());
-        Log.d("ComputeJobScore", "Adjusted Bonus: " + getAdjustedBonus());
-        Log.d("ComputeJobScore", "Tuition Reimbursement: " + getTuitionReimbursement());
-        Log.d("ComputeJobScore", "Health Insurance: " + getHealthInsurance());
-        Log.d("ComputeJobScore", "Employee Discount: " + getEmployeeDiscount());
-        Log.d("ComputeJobScore", "Adoption Assistance: " + getAdoptionAssistance());
-
-        Log.d("ComputeJobScore", "Weights - Salary: " + weights.getSalaryWeight() +
-                ", Bonus: " + weights.getBonusWeight() +
-                ", Tuition: " + weights.getTuitionWeight() +
-                ", Health: " + weights.getHealthInsuranceWeight() +
-                ", Discount: " + weights.getEmployeeDiscountWeight() +
-                ", Adoption: " + weights.getAdoptionWeight());
-
 
         float jobScore = 0;
-
+        float adjustedSalary = getAdjustedSalary();
+        float adjustedBonus = getAdjustedBonus();
 
         // Compute the weighted sum of all factors
         jobScore += (weights.getSalaryWeight() / 9.0f) * adjustedSalary;           // AYS
@@ -167,7 +153,7 @@ public class Job {
         jobScore += (weights.getHealthInsuranceWeight() / 9.0f) * healthInsurance;          // HI
         jobScore += (weights.getEmployeeDiscountWeight() / 9.0f) * employeeDiscount;         // EPSD
         jobScore += (weights.getAdoptionWeight() / 9.0f) * (adoptionAssistance / 5.0f); // CAA, assuming expressed as a lump sum available over 5 years
-        Log.d("ComputeJobScore", "Final Computed Score: " + jobScore);
+
         return jobScore;
     }
 

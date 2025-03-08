@@ -42,19 +42,11 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
         Job job = jobList.get(position);
         if (job.getCurrentJob() != 1){
             holder.jobTitle.setText(job.getJobTitle());
-            Log.d("CurrentJob", "Title: " + job.getCurrentJob());
         }
         else{
             holder.jobTitle.setText("Current Job: " + job.getJobTitle());
-            Log.d("CurrentJob", "Title: " + job.getCurrentJob());
         }
         holder.jobCompany.setText(job.getCompany());
-        //holder.jobScore.setText(String.format("%.2f", jobScoreValue));
-        //float jobScoreValue = job.computeJobScore(jobScoreWeights);
-        Log.d("RecyclerViewAdapter", "Job Title: " + job.getJobTitle());
-        Log.d("RecyclerViewAdapter", "Weights Used: " + jobScoreWeights.getSalaryWeight());
-        Log.d("RecyclerViewAdapter", "Computed Score: " + job.computeJobScore(jobScoreWeights));
-        Log.d("RecyclerViewAdapter", "Job Object Hash: " + job.hashCode());
         holder.jobScore.setText("Score: " + String.format("%.2f", job.computeJobScore(jobScoreWeights)));
 
         holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
