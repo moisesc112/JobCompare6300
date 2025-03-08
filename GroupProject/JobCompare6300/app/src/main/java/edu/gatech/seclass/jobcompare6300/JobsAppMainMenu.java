@@ -10,10 +10,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import java.util.List;
 
 public class JobsAppMainMenu extends AppCompatActivity {
     // TODO: define jobOffers and currentJob here
-
+    private List<Job> jobList;
+    private JobDatabaseHelper jobDatabaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +57,10 @@ public class JobsAppMainMenu extends AppCompatActivity {
 
             }
         });
+        jobDatabaseHelper = new JobDatabaseHelper(this);
+        jobList = jobDatabaseHelper.getAllJobs();
         Button btnNavToJobOfferComp = (Button) findViewById(R.id.compare_job_btn);
+        btnNavToJobOfferComp.setEnabled(!(jobList.size() <2));
         btnNavToJobOfferComp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
