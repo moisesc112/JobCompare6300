@@ -31,13 +31,13 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginBottom="20dp">
+        android:layout_marginBottom="20dp"
+        android:orientation="vertical">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewJobs"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="200dp" />
     </LinearLayout>
 
     <!-- Table for Job Comparison -->
@@ -50,69 +50,235 @@
 
         <!-- Job Comparison Table Rows -->
         <TableRow>
-            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1" android:text="Job 1" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2" android:text="Job 2" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/Job1"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp"
+                android:text="Job 1" />
+
+            <TextView
+                android:id="@+id/Job2"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp"
+                android:text="Job 2" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="Title" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1Title" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2Title" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="Title" />
+
+            <TextView
+                android:id="@+id/Job1Title"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2Title"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="Company" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1Company" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2Company" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="Company" />
+
+            <TextView
+                android:id="@+id/Job1Company"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2Company"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="Location" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1Location" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2Location" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="Location" />
+
+            <TextView
+                android:id="@+id/Job1Location"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2Location"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="Adjusted Salary" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1AdjustedSalary" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2AdjustedSalary" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="Adjusted Salary" />
+
+            <TextView
+                android:id="@+id/Job1AdjustedSalary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2AdjustedSalary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="Adjusted Bonus" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1AdjustedBonus" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2AdjustedBonus" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="Adjusted Bonus" />
+
+            <TextView
+                android:id="@+id/Job1AdjustedBonus"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2AdjustedBonus"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="TR" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1TR" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2TR" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="TR" />
+
+            <TextView
+                android:id="@+id/Job1TR"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2TR"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="HI" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1HI" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2HI" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="HI" />
+
+            <TextView
+                android:id="@+id/Job1HI"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2HI"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="EPSD" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1EPSD" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2EPSD" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="EPSD" />
+
+            <TextView
+                android:id="@+id/Job1EPSD"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2EPSD"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="CAA" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1CAA" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2CAA" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="CAA" />
+
+            <TextView
+                android:id="@+id/Job1CAA"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2CAA"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
 
         <TableRow>
-            <TextView android:text="Job Score" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="20dp"/>
-            <TextView android:id="@+id/Job1JobScore" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
-            <TextView android:id="@+id/Job2JobScore" android:layout_width="0dp" android:layout_weight="1" android:paddingStart="20dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_marginEnd="20dp"
+                android:layout_weight="1"
+                android:text="Job Score" />
+
+            <TextView
+                android:id="@+id/Job1JobScore"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
+
+            <TextView
+                android:id="@+id/Job2JobScore"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="20dp" />
         </TableRow>
     </TableLayout>
 
@@ -120,22 +286,22 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:layout_marginTop="20dp"
         android:gravity="center"
-        android:layout_marginTop="20dp">
+        android:orientation="horizontal">
 
         <Button
             android:id="@+id/comparebutton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Compare Jobs"
-            android:layout_marginEnd="20dp"/>
+            android:layout_marginEnd="20dp"
+            android:text="Compare Jobs" />
 
         <Button
             android:id="@+id/btnmainmenu"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Main Menu"/>
+            android:text="Main Menu" />
 
     </LinearLayout>
 
@@ -144,8 +310,8 @@
         android:id="@+id/clearSelectionButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Clear Selection"
-        android:visibility="gone"
         android:layout_marginTop="20dp"
-        android:gravity="center"/>
+        android:gravity="center"
+        android:text="Clear Selection"
+        android:visibility="gone" />
 </LinearLayout>
