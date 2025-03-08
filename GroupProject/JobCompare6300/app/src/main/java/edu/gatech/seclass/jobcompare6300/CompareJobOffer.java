@@ -71,10 +71,10 @@ public class CompareJobOffer extends AppCompatActivity {
             Toast.makeText(this, "No jobs found in database", Toast.LENGTH_SHORT).show();
         }
         else {
-            jobRanking();
+            updateWeightsAndRefreshList();
         }
 
-        jobRecyclerViewAdapter = new JobRecyclerViewAdapter(sortedList, new JobRecyclerViewAdapter.OnJobSelectedListener() {
+        jobRecyclerViewAdapter = new JobRecyclerViewAdapter(sortedList, jobScoreWeights, new JobRecyclerViewAdapter.OnJobSelectedListener() {
             @Override
             public void onJobSelected(Job job, boolean isSelected) {
                 if(isSelected) {
@@ -132,6 +132,18 @@ public class CompareJobOffer extends AppCompatActivity {
 
     }
 
+    public void updateWeightsAndRefreshList() {
+        jobScoreWeights = jobDatabaseHelper.getWeights(); // Fetch latest weights
+
+        // Update the adapter's weights instead of recreating it
+        if (jobRecyclerViewAdapter != null) {
+            jobRecyclerViewAdapter.jobScoreWeights = jobScoreWeights; // Update the adapter weights
+            jobRecyclerViewAdapter.notifyDataSetChanged(); // Refresh RecyclerView
+        }
+
+        jobRanking(); // Re-sort jobs based on new weights
+    }
+
     private void jobRanking() {
         //jobScoreWeights = jobDatabaseHelper.getWeights();
         sortedList = new ArrayList<>(jobList);
@@ -151,6 +163,8 @@ public class CompareJobOffer extends AppCompatActivity {
 
     private void updateComparisonTable(Job job1, Job job2) {
         // Fill in the Job1 details
+        jobScoreWeights = jobDatabaseHelper.getWeights();
+        Log.d("UpdateComparisonTable", "Updated Weights: Salary Weight = " + jobScoreWeights.getSalaryWeight());
         job1Title.setText(job1.getJobTitle());
         job1Company.setText(job1.getCompany());
         job1Salary.setText("$" + job1.getAdjustedSalary());
@@ -159,7 +173,10 @@ public class CompareJobOffer extends AppCompatActivity {
         job1HI.setText("$" + job1.getHealthInsurance());
         job1EPSD.setText("$" + job1.getEmployeeDiscount());
         job1CAA.setText("$" + job1.getAdoptionAssistance());
-        Log.d("Job1", "SalaryWeight2: " + jobScoreWeights.getSalaryWeight());
+        Log.d("ComputeJobScore", "Job1 Title: " + job1.getJobTitle());
+        Log.d("ComputeJobScore", "Job1 Weights Used: " + jobScoreWeights.getSalaryWeight());
+        Log.d("ComputeJobScore", "Job1 Score: " + job1.computeJobScore(jobScoreWeights));
+        Log.d("CompareJobOffer", "Job1 Object Hash: " + job1.hashCode());
         job1Score.setText(String.valueOf(job1.computeJobScore(jobScoreWeights)));
 
         // Fill in the Job2 details

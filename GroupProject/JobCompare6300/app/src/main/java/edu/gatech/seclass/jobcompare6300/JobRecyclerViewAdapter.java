@@ -16,11 +16,12 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
     public List<Job> jobList;
     private OnJobSelectedListener onJobSelectedListener;
     private boolean areCheckBoxesDisabled = false; // flag to disable checkboxes
-    private JobDatabaseHelper jobDatabaseHelper;
+    JobScoreWeights jobScoreWeights;
 
-    public JobRecyclerViewAdapter(List<Job> jobList, OnJobSelectedListener listener) {
+    public JobRecyclerViewAdapter(List<Job> jobList, JobScoreWeights jobScoreWeights, OnJobSelectedListener listener) {
         this.jobList = jobList;
         this.onJobSelectedListener = listener;
+        this.jobScoreWeights = jobScoreWeights;
     }
 
     public interface OnJobSelectedListener {
@@ -37,6 +38,7 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
 
     @Override
     public void onBindViewHolder(@NonNull JobViewHolder holder, int position){
+
         Job job = jobList.get(position);
         if (job.getCurrentJob() != 1){
             holder.jobTitle.setText(job.getJobTitle());
@@ -48,6 +50,12 @@ public class JobRecyclerViewAdapter extends RecyclerView.Adapter<JobRecyclerView
         }
         holder.jobCompany.setText(job.getCompany());
         //holder.jobScore.setText(String.format("%.2f", jobScoreValue));
+        //float jobScoreValue = job.computeJobScore(jobScoreWeights);
+        Log.d("RecyclerViewAdapter", "Job Title: " + job.getJobTitle());
+        Log.d("RecyclerViewAdapter", "Weights Used: " + jobScoreWeights.getSalaryWeight());
+        Log.d("RecyclerViewAdapter", "Computed Score: " + job.computeJobScore(jobScoreWeights));
+        Log.d("RecyclerViewAdapter", "Job Object Hash: " + job.hashCode());
+        holder.jobScore.setText("Score: " + String.format("%.2f", job.computeJobScore(jobScoreWeights)));
 
         holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (!areCheckBoxesDisabled) {
