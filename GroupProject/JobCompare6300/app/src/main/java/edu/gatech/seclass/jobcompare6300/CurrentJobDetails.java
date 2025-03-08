@@ -37,6 +37,8 @@ public class CurrentJobDetails extends AppCompatActivity {
     private Job job;
     private JobDatabaseHelper jobDatabaseHelper;
 
+    private boolean currentJobExists = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -79,6 +81,8 @@ public class CurrentJobDetails extends AppCompatActivity {
                     curHealthInsuranceInput.setText(String.valueOf(j.getHealthInsurance()));
                     curEmpDiscountInput.setText(String.valueOf(j.getEmployeeDiscount()));
                     curAdoptionInput.setText(String.valueOf(j.getAdoptionAssistance()));
+                    job.setId(j.getId());
+                    currentJobExists = true;
                 }
             }
         }
@@ -99,8 +103,8 @@ public class CurrentJobDetails extends AppCompatActivity {
                 job.setAdoptionAssistance(Float.parseFloat(Objects.requireNonNull(curAdoptionInput.getText()).toString()));
                 job.setCurrentJob(1);
 
-                if (!theSameJob(job)) {
-                    updateCurrentJobIfThere();
+                // if a current job is not available then add it to the database
+                if (!currentJobExists) {
                     long jobId = jobDatabaseHelper.addJob(job);
                     runOnUiThread(() -> {
                         if (jobId != -1) {
@@ -109,9 +113,15 @@ public class CurrentJobDetails extends AppCompatActivity {
                             Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
                         }
                     });
-                }
-                else {
-                    Toast.makeText(CurrentJobDetails.this, "This is the same current job", Toast.LENGTH_SHORT).show();
+                } else {
+                    long jobId = jobDatabaseHelper.updateJob(job);
+                    runOnUiThread(() -> {
+                        if (jobId != -1) {
+                            Toast.makeText(CurrentJobDetails.this, "Job Updated Successfully!", Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(CurrentJobDetails.this, "Error Updating Job", Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
             }
 
@@ -208,14 +218,5 @@ public class CurrentJobDetails extends AppCompatActivity {
             }
         }
         return theSame;
-    }
-
-    private void updateCurrentJobIfThere() {
-        for (Job j : jobDatabaseHelper.getAllJobs()) {
-            if (j.getCurrentJob() == 1) {
-                j.setCurrentJob(0);
-                jobDatabaseHelper.updateJob(j);
-            }
-        }
     }
 }
