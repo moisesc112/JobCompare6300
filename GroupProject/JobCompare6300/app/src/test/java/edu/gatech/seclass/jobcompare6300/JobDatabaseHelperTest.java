@@ -83,7 +83,7 @@ public class JobDatabaseHelperTest {
     }
 
     @Test
-    public void testGetWeights() {
+    public void testGetAllWeights() {
         JobScoreWeights weights = new JobScoreWeights();
         weights.setId("1");
         weights.setSalaryWeight(4);
