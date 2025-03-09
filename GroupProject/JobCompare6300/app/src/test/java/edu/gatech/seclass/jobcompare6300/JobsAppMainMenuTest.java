@@ -100,7 +100,7 @@ private RobolectricViewAssertions rva = new RobolectricViewAssertions();
     }
 
     @Test
-    public void testMainMenuCallCompareJobOffer(){
+    public void testMainMenuCallComparisonTable(){
         // Add some jobs
         Job job1 = new Job();
         job1.setJobTitle("Software Engineer");

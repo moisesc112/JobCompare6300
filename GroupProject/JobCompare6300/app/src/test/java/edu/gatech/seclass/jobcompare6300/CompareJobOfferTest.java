@@ -121,7 +121,7 @@ public class CompareJobOfferTest {
     }
 
     @Test
-    public void testCompareJobOfferValidInputs() {
+    public void testComputeJobScore() {
         ShadowToast.reset();
 
         when(mockWeights.getSalaryWeight()).thenReturn(6);
@@ -157,7 +157,7 @@ public class CompareJobOfferTest {
     }
 
     @Test
-    public  void testCompareTableFailSelectedLessThanTwo(){
+    public void testCompareTableFail(){
         List<Job> jobList = jobDatabaseHelper.getAllJobs();
         jobScoreWeights = jobDatabaseHelper.getWeights();
 
@@ -167,7 +167,7 @@ public class CompareJobOfferTest {
         assertTrue("Please select two jobs for comparison", selectedJobs.size() < 2);
     }
     @Test
-    public  void testCompareJobShowSelectedTwo() {
+    public void testCompareJobShowSelectedTwo() {
         List<Job> jobList = jobDatabaseHelper.getAllJobs();
         jobScoreWeights = jobDatabaseHelper.getWeights();
 
@@ -299,7 +299,7 @@ public class CompareJobOfferTest {
         assertEquals(15571.43, job2Score, 0.01);
     }
     @Test
-    public  void testCompareTableFailSelectedMoreThanTwo(){
+    public void testCompareTableFailSelectedMoreThanTwo(){
         List<Job> jobList = jobDatabaseHelper.getAllJobs();
         jobScoreWeights = jobDatabaseHelper.getWeights();
 
