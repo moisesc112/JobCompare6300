@@ -6,7 +6,8 @@ import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
+import android.view.inputmethod.InputMethodManager;
+import android.content.Context;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -93,6 +94,8 @@ public class JobOfferDetails extends AppCompatActivity {
                     runOnUiThread(() -> {
                         if (jobId != -1) {
                             Toast.makeText(JobOfferDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                            jobList = jobDatabaseHelper.getAllJobs();
+                            compareOfferButton.setEnabled(!(jobList.size() < 2));
                         } else {
                             Toast.makeText(JobOfferDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
                         }
@@ -114,15 +117,19 @@ public class JobOfferDetails extends AppCompatActivity {
             Intent intent = new Intent(JobOfferDetails.this, JobsAppMainMenu.class);
             startActivity(intent);
         });
-        jobDatabaseHelper = new JobDatabaseHelper(this);
-        jobList = jobDatabaseHelper.getAllJobs();
-        Button compareButton = findViewById(R.id.compareofferbtn);
-        compareButton.setEnabled(!(jobList.size() <2));
-        compareButton.setOnClickListener(v -> {
-            Intent intent = new Intent(JobOfferDetails.this, CompareJobOffer.class);
-            startActivity(intent);
 
-        });
+               jobDatabaseHelper = new JobDatabaseHelper(JobOfferDetails.this);
+               jobList = jobDatabaseHelper.getAllJobs();
+
+                    //Button compareButton = findViewById(R.id.compareofferbtn);
+               compareOfferButton.setEnabled(!(jobList.size() < 2));
+            compareOfferButton.setOnClickListener(v -> {
+                        Intent intent = new Intent(JobOfferDetails.this, CompareJobOffer.class);
+                        startActivity(intent);
+
+                    });
+
+
         Button addAnotherOfferButton = findViewById(R.id.addanoterofferbtn);
         addAnotherOfferButton.setOnClickListener(v -> {
             textInputJobTitle.setText(" ");
@@ -136,6 +143,12 @@ public class JobOfferDetails extends AppCompatActivity {
             textInputHealthInsurance.setText(" ");
             textInputEmpDiscount.setText(" ");
             textInputAdoption.setText(" ");
+
+            textInputJobTitle.requestFocus();
+
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.showSoftInput(textInputJobTitle, InputMethodManager.SHOW_IMPLICIT);
+
         });
     }
 
