@@ -11,6 +11,8 @@ public class Job {
     }
     private String title;
     private String company;
+
+    private String location;
     private String city;
     private String state;
     private String id;
@@ -51,6 +53,7 @@ public class Job {
         this.company = company;
     }
 
+    public String getLocation() {return city + ", " + state;}
     public void setCity(String city) {
         this.city = city;
     }

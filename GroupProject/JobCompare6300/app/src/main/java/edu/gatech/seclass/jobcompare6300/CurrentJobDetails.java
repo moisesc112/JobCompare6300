@@ -3,6 +3,7 @@ package edu.gatech.seclass.jobcompare6300;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -14,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 
 public class CurrentJobDetails extends AppCompatActivity {
 
@@ -109,6 +111,8 @@ public class CurrentJobDetails extends AppCompatActivity {
                     runOnUiThread(() -> {
                         if (jobId != -1) {
                             Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
+                            startActivity(intent);
                         } else {
                             Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
                         }
@@ -118,6 +122,8 @@ public class CurrentJobDetails extends AppCompatActivity {
                     runOnUiThread(() -> {
                         if (jobId != -1) {
                             Toast.makeText(CurrentJobDetails.this, "Job Updated Successfully!", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
+                            startActivity(intent);
                         } else {
                             Toast.makeText(CurrentJobDetails.this, "Error Updating Job", Toast.LENGTH_SHORT).show();
                         }
@@ -203,11 +209,11 @@ public class CurrentJobDetails extends AppCompatActivity {
     }
 
     private boolean numbersOnly(String text) {
-
-        if (Float.parseFloat(text) <= 0) {
+        Log.d("numbersOnly", "Input: " + text);
+        if (Float.parseFloat(text) < 0) {
             return false;
         }
-        return text.matches("^([0-9]+([.][0-9]*)?|[.][0-9]+)$");
+        return text.matches("^([0-9]+(\\.[0-9]*)?|\\.[0-9]+)$");
     }
 
     private boolean theSameJob(Job job) {
