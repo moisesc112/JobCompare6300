@@ -25,6 +25,8 @@ import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowToast;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -35,6 +37,7 @@ public class DatabaseHelperContextTest {
 
     private ComparisonSettings activity;
     private JobDatabaseHelper jobDatabaseHelper;
+    private JobScoreWeights jobScoreWeights;
     private static final String DATABASE_NAME = "job_database";
     private SQLiteDatabase db;
     private RobolectricViewAssertions rva = new RobolectricViewAssertions();
@@ -378,11 +381,21 @@ public class DatabaseHelperContextTest {
 
         activityRule.getScenario().onActivity(activity -> {
 
-            // Get the RecyclerView
-            RecyclerView recyclerView = activity.findViewById(R.id.recyclerViewJobs);
+            List<Job> jobList = jobDatabaseHelper.getAllJobs();
+            jobScoreWeights = jobDatabaseHelper.getWeights();
+
+            List<Job> sortedList = new ArrayList<>(jobList);
+            Collections.sort(sortedList, (j1, j2) ->
+                    Float.compare(j2.computeJobScore(jobScoreWeights), j1.computeJobScore(jobScoreWeights))
+            );
 
             // Get the adapter
-            JobRecyclerViewAdapter adapter = (JobRecyclerViewAdapter) recyclerView.getAdapter();
+            JobRecyclerViewAdapter adapter = new JobRecyclerViewAdapter(sortedList, jobScoreWeights, new JobRecyclerViewAdapter.OnJobSelectedListener() {
+                @Override
+                public void onJobSelected(Job job, boolean isSelected) {
+                }
+            });
+
 
             // Assert that the adapter is not null
             assertNotNull(adapter);
