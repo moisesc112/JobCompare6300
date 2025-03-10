@@ -109,6 +109,8 @@ public class CurrentJobDetails extends AppCompatActivity {
                     runOnUiThread(() -> {
                         if (jobId != -1) {
                             Toast.makeText(CurrentJobDetails.this, "Job Saved Successfully!", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
+                            startActivity(intent);
                         } else {
                             Toast.makeText(CurrentJobDetails.this, "Error Saving Job", Toast.LENGTH_SHORT).show();
                         }
@@ -118,6 +120,8 @@ public class CurrentJobDetails extends AppCompatActivity {
                     runOnUiThread(() -> {
                         if (jobId != -1) {
                             Toast.makeText(CurrentJobDetails.this, "Job Updated Successfully!", Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(CurrentJobDetails.this, JobsAppMainMenu.class);
+                            startActivity(intent);
                         } else {
                             Toast.makeText(CurrentJobDetails.this, "Error Updating Job", Toast.LENGTH_SHORT).show();
                         }
