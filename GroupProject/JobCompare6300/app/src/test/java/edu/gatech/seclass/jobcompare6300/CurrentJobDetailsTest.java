@@ -67,13 +67,13 @@ public class CurrentJobDetailsTest {
         rva.replaceText(R.id.curCompanyInput, "2323");
         rva.replaceText(R.id.curCityInput, "2323");
         rva.replaceText(R.id.curStateInput, "2323");
-        rva.replaceText(R.id.curCostOfLivingInput, "0");
-        rva.replaceText(R.id.curSalaryInput, "0");
-        rva.replaceText(R.id.curBonusInput, "0");
-        rva.replaceText(R.id.curTuitionInput, "0");
-        rva.replaceText(R.id.curHealthInput, "0");
-        rva.replaceText(R.id.curEpsdInput, "0");
-        rva.replaceText(R.id.curAdoptionInput, "0");
+        rva.replaceText(R.id.curCostOfLivingInput, "-1");
+        rva.replaceText(R.id.curSalaryInput, "-1");
+        rva.replaceText(R.id.curBonusInput, "-1");
+        rva.replaceText(R.id.curTuitionInput, "-1");
+        rva.replaceText(R.id.curHealthInput, "-1");
+        rva.replaceText(R.id.curEpsdInput, "-1");
+        rva.replaceText(R.id.curAdoptionInput, "-1");
 
         rva.clickWithTimeoutAndDefaultMessage(R.id.savebutton);
 

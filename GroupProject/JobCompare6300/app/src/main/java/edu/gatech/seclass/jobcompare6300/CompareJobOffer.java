@@ -27,8 +27,8 @@ public class CompareJobOffer extends AppCompatActivity {
     private List<Job> selectedJobs;
     List<Job> sortedList = new ArrayList<>();
 
-    private TextView job1Title, job1Company, job1Salary, job1Bonus, job1TR, job1HI, job1EPSD, job1CAA, job1Score;
-    private TextView job2Title, job2Company, job2Salary, job2Bonus, job2TR, job2HI, job2EPSD, job2CAA, job2Score;
+    private TextView job1Title, job1Company, job1Location, job1Salary, job1Bonus, job1TR, job1HI, job1EPSD, job1CAA, job1Score;
+    private TextView job2Title, job2Company, job2Location, job2Salary, job2Bonus, job2TR, job2HI, job2EPSD, job2CAA, job2Score;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +49,7 @@ public class CompareJobOffer extends AppCompatActivity {
         // Set up UI elements for job comparison table
         job1Title = findViewById(R.id.Job1Title);
         job1Company = findViewById(R.id.Job1Company);
+        job1Location = findViewById(R.id.Job1Location);
         job1Salary = findViewById(R.id.Job1AdjustedSalary);
         job1Bonus = findViewById(R.id.Job1AdjustedBonus);
         job1TR = findViewById(R.id.Job1TR);
@@ -59,6 +60,7 @@ public class CompareJobOffer extends AppCompatActivity {
 
         job2Title = findViewById(R.id.Job2Title);
         job2Company = findViewById(R.id.Job2Company);
+        job2Location = findViewById(R.id.Job2Location);
         job2Salary = findViewById(R.id.Job2AdjustedSalary);
         job2Bonus = findViewById(R.id.Job2AdjustedBonus);
         job2TR = findViewById(R.id.Job2TR);
@@ -149,6 +151,7 @@ public class CompareJobOffer extends AppCompatActivity {
         jobScoreWeights = jobDatabaseHelper.getWeights();
         job1Title.setText(job1.getJobTitle());
         job1Company.setText(job1.getCompany());
+        job1Location.setText(job1.getLocation());
         job1Salary.setText("$" + job1.getAdjustedSalary());
         job1Bonus.setText("$" + job1.getAdjustedBonus());
         job1TR.setText("$" + job1.getTuitionReimbursement());
@@ -160,6 +163,7 @@ public class CompareJobOffer extends AppCompatActivity {
         // Fill in the Job2 details
         job2Title.setText(job2.getJobTitle());
         job2Company.setText(job2.getCompany());
+        job2Location.setText(job2.getLocation());
         job2Salary.setText("$" + job2.getAdjustedSalary());
         job2Bonus.setText("$" + job2.getAdjustedBonus());
         job2TR.setText("$" + job2.getTuitionReimbursement());
